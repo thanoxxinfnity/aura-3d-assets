@@ -338,6 +338,7 @@
       <button type="button" class="page-tab" data-view="anime">Anime 2D/3D</button>
       <button type="button" class="page-tab" data-view="prompts">Prompts</button>
       <button type="button" class="page-tab" data-view="skills">Skills</button>
+      <button type="button" class="page-tab" data-view="toolkit">Toolkit</button>
       <button type="button" class="page-tab" data-view="repos">Repos</button>
     </nav>
 
@@ -365,6 +366,9 @@
       </button>
       <button type="button" class="side-btn" data-view="skills" title="1200+ Agent Skills">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </button>
+      <button type="button" class="side-btn" data-view="toolkit" title="1200+ Game Toolkit & Fixes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
       </button>
       <button type="button" class="side-btn" data-view="repos" title="Verified GitHub Repos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -476,6 +480,27 @@
       <div class="load-more-wrap" id="skillMoreWrap" style="display:none;"><button type="button" class="btn-load" id="skillMoreBtn">Load More Skills</button></div>
     </section>
 
+    <!-- TOOLKIT (1200+ ITEMS ACROSS 8 CATEGORIES) -->
+    <section id="view-toolkit" class="view-section">
+      <div class="hero">
+        <h1>Game Dev Toolkit &amp; Fixes</h1>
+        <div class="hero-sub"><span id="toolkitHero">1,280+ ITEMS</span><span class="hero-dot">/</span><span>ANIM / 50K+ SFX LINKS / SKY / VFX / PARTS / UI / LEVEL / GODOT FIXES</span></div>
+      </div>
+      <nav class="cat-pills-row" id="toolkitPills"></nav>
+      <section class="toolbar">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="toolkitSearch" class="search-input" placeholder="Search walk, gaadi, goli, rain, fire, inventory, UI, road, Godot error..." />
+          </div>
+          <button type="button" class="action-btn" id="copyToolkitJson">Copy JSON URL</button>
+        </div>
+      </section>
+      <div class="status-bar"><span id="toolkitMeta">Loading toolkit...</span><span class="sync-badge"><span class="sync-dot"></span><span>toolkit.json</span></span></div>
+      <section class="wide-grid" id="toolkitGrid"><div class="state-box">Loading 1,280+ game toolkit items &amp; Godot fixes...</div></section>
+      <div class="load-more-wrap" id="toolkitMoreWrap" style="display:none;"><button type="button" class="btn-load" id="toolkitMoreBtn">Load More Toolkit Items</button></div>
+    </section>
+
     <!-- REPOS -->
     <section id="view-repos" class="view-section">
       <div class="hero">
@@ -498,7 +523,7 @@
   </main>
 
   <footer>
-    <span>AURA VAULT v4 / Light + Dark Mode / Lazy JSON Architecture</span>
+    <span>AURA VAULT v4.2 / 1200+ All Tabs + Light/Dark / Lazy JSON Architecture</span>
     <span><a href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener">thanoxxinfnity/aura-3d-assets</a></span>
   </footer>
 
@@ -569,6 +594,7 @@
         anime: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
         prompts: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
         skills: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
+        toolkit: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
         repos: { cat: 'all' }
       };
 
@@ -592,6 +618,11 @@
         ['all','ALL','pill-all'], ['godot','GODOT','pill-c6'], ['unity','UNITY','pill-c7'],
         ['unreal','UNREAL','pill-c3'], ['web','WEB/3D','pill-c1'], ['other','BLENDER/OTHER','pill-c2'],
         ['disciplines','DISCIPLINES','pill-c5'], ['genres','GENRES','pill-c4']
+      ];
+      const TOOLKIT_CATS = [
+        ['all','ALL','pill-all'], ['animations','ANIMATIONS','pill-c1'], ['audio','AUDIO/SFX','pill-c2'],
+        ['textures','TEXTURES/SKY','pill-c3'], ['effects','EFFECTS/VFX','pill-c4'], ['systems','GAME PARTS','pill-c5'],
+        ['ui','UI KITS','pill-c6'], ['level-parts','LEVEL KIT','pill-c7'], ['godot-fixes','GODOT FIXES','pill-c4']
       ];
       const REPO_CATS = [
         ['all','ALL','pill-all'], ['engines','ENGINES','pill-c1'], ['frameworks','FRAMEWORKS','pill-c3'],
@@ -697,6 +728,23 @@
         if (rem > 0) $('skillMoreBtn').textContent = `Load More Skills (${rem} remaining)`;
       }
 
+      function renderToolkit() {
+        const st = state.toolkit, q = $('toolkitSearch').value.trim().toLowerCase();
+        const counts = { all: st.data.length }; st.data.forEach(t => counts[t.cat] = (counts[t.cat]||0)+1);
+        $('toolkitPills').innerHTML = TOOLKIT_CATS.map(([k,lbl,cls]) => `<button type="button" class="cat-pill ${cls} ${st.cat===k?'active':''}" data-tcat="${k}">${lbl} (${counts[k]||0})</button>`).join('');
+        st.filtered = st.data.filter(t => (st.cat==='all'||t.cat===st.cat) && (!q || `${t.title} ${t.summary} ${t.snippet} ${t.tags||''} ${t.cat}`.toLowerCase().includes(q)));
+        const slice = st.filtered.slice(0, st.page);
+        $('toolkitMeta').textContent = `Showing ${slice.length} of ${st.filtered.length} items`;
+        if (!slice.length) { $('toolkitGrid').innerHTML = `<div class="state-box">No toolkit items matched this search.</div>`; $('toolkitMoreWrap').style.display='none'; return; }
+        $('toolkitGrid').innerHTML = slice.map(t => {
+          const linkBtn = t.url ? `<a class="rbtn open" style="padding:5px 10px;font-size:0.66rem;" href="${esc(t.url)}" target="_blank" rel="noopener">Open</a>` : '';
+          return `<article class="dark-card"><div class="dc-top"><span class="dc-kicker">${esc(t.cat)}</span><span class="dc-badge ${t.kind==='FIX'||t.kind==='ARCHIVE'?'verified':''}">${esc(t.kind)}</span></div><h3 class="dc-title">${esc(t.title)}</h3><p class="dc-desc">${esc(t.summary)}</p><div class="prompt-box" style="white-space:pre-wrap;word-break:break-word;">${esc(t.snippet)}</div><div class="dc-foot"><span class="dc-meta">${esc(t.source||'Guide')}</span><div style="display:flex;gap:6px;">${linkBtn}<button type="button" class="dc-btn" data-copy="${esc(t.snippet)}">Copy</button></div></div></article>`;
+        }).join('');
+        const rem = st.filtered.length - slice.length;
+        $('toolkitMoreWrap').style.display = rem > 0 ? 'flex' : 'none';
+        if (rem > 0) $('toolkitMoreBtn').textContent = `Load More Toolkit Items (${rem} remaining)`;
+      }
+
       function renderRepos() {
         const q = $('repoSearch').value.trim().toLowerCase(), cat = state.repos.cat;
         const counts = { all: REPOS.length }; REPOS.forEach(r => counts[r.cat] = (counts[r.cat]||0)+1);
@@ -722,6 +770,11 @@
           state.prompts.data = d.items || d || [];
           state.prompts.loaded = true; $('promptHero').textContent = `${state.prompts.data.length.toLocaleString()} PROMPTS`;
           renderPrompts();
+        } else if (view === 'toolkit' && !state.toolkit.loaded) {
+          const d = await fetchJsonSmart('toolkit.json');
+          state.toolkit.data = d.items || d || [];
+          state.toolkit.loaded = true; $('toolkitHero').textContent = `${state.toolkit.data.length.toLocaleString()} ITEMS / 8 CATEGORIES`;
+          renderToolkit();
         } else if (view === 'skills' && !state.skills.loaded) {
           const d = await fetchJsonSmart('skills.json');
           state.skills.data = d.items || d || [];
@@ -745,6 +798,7 @@
       $('copyAnimeJson').addEventListener('click', () => copyText(RAW_BASE + 'anime-catalog.json', 'anime-catalog.json URL copied'));
       $('copyInstallBtn').addEventListener('click', () => copyText('npx skills add gamedev-skills/awesome-gamedev-agent-skills -y', 'Install command copied'));
       $('copyPromptsBtn').addEventListener('click', () => copyText(state.prompts.filtered.slice(0, state.prompts.page).map(p => `${p.id}. ${p.name}: ${p.prompt}`).join('\n\n'), 'Visible prompts copied'));
+      $('copyToolkitJson').addEventListener('click', () => copyText(RAW_BASE + 'toolkit.json', 'toolkit.json URL copied'));
       $('copyReposBtn').addEventListener('click', () => copyText(REPOS.map(r => `${r.name} - ${r.url}`).join('\n'), 'Repo URLs copied'));
 
       document.addEventListener('click', e => {
@@ -752,6 +806,7 @@
         const ac = e.target.closest('[data-acat-kind]'); if (ac) { state[ac.dataset.acatKind].cat = ac.dataset.val; state[ac.dataset.acatKind].page = PAGE_SIZE; renderAssetsSection(ac.dataset.acatKind); return; }
         const pc = e.target.closest('[data-pcat]'); if (pc) { state.prompts.cat = pc.dataset.pcat; state.prompts.page = PAGE_SIZE; renderPrompts(); return; }
         const sc = e.target.closest('[data-scat]'); if (sc) { state.skills.cat = sc.dataset.scat; state.skills.page = PAGE_SIZE; renderSkills(); return; }
+        const tc = e.target.closest('[data-tcat]'); if (tc) { state.toolkit.cat = tc.dataset.tcat; state.toolkit.page = PAGE_SIZE; renderToolkit(); return; }
         const rc = e.target.closest('[data-rcat]'); if (rc) { state.repos.cat = rc.dataset.rcat; renderRepos(); return; }
         const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp.dataset.copy, 'Copied!'); return; }
         const card = e.target.closest('[data-open-kind]'); if (card) openModal(state[card.dataset.openKind].filtered[Number(card.dataset.idx)]);
@@ -768,6 +823,8 @@
       $('promptMoreBtn').addEventListener('click', () => { state.prompts.page += PAGE_SIZE; renderPrompts(); });
       $('skillSearch').addEventListener('input', () => { state.skills.page = PAGE_SIZE; renderSkills(); });
       $('skillMoreBtn').addEventListener('click', () => { state.skills.page += PAGE_SIZE; renderSkills(); });
+      $('toolkitSearch').addEventListener('input', () => { state.toolkit.page = PAGE_SIZE; renderToolkit(); });
+      $('toolkitMoreBtn').addEventListener('click', () => { state.toolkit.page += PAGE_SIZE; renderToolkit(); });
       $('repoSearch').addEventListener('input', renderRepos);
 
       const closeModal = () => { $('modalBackdrop').classList.remove('open'); $('modalStage').innerHTML = ''; document.body.style.overflow = ''; };

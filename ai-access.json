@@ -1,0 +1,24 @@
+{
+  "name": "Aura 3D Asset Vault API & MCP Access",
+  "version": "5.1.0",
+  "live_site": "https://aura-3d-vault.vercel.app",
+  "github_repo": "https://github.com/thanoxxinfnity/aura-3d-assets",
+  "raw_base_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main",
+  "endpoints": {
+    "realistic_3d_models": "https://aura-3d-vault.vercel.app/catalog.json",
+    "anime_3d_models": "https://aura-3d-vault.vercel.app/anime-catalog.json",
+    "game_prompts": "https://aura-3d-vault.vercel.app/prompts.json",
+    "agent_skills": "https://aura-3d-vault.vercel.app/skills.json",
+    "toolkit_and_fixes": "https://aura-3d-vault.vercel.app/toolkit.json"
+  },
+  "mcp_server": {
+    "file": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/aura_mcp_server.py",
+    "tools": [
+      "search_models",
+      "search_prompts",
+      "get_skill",
+      "get_toolkit_or_fix",
+      "vault_stats"
+    ]
+  }
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura AI — Realistic PBR 3D Asset Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #13151a;
+      --surface-hover: #1a1d24;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(245, 185, 92, 0.45);
+      --amber: #f5b95c;
+      --text: #f4f4f6;
+      --muted: #989ca8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 185, 92, 0.09), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(120, 140, 185, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 12, 15, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in {
+      max-width: 1360px; margin: 0 auto; padding: 0 24px; height: 70px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.06em;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #f5b95c, #c87d20);
+      display: grid; place-items: center; color: #0b0c0f; font-weight: 900; font-size: 0.85rem;
+    }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      background: var(--amber); color: #0b0c0f; border: none;
+      padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.22); }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 40px 24px 80px; }
+    .hero { margin-bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(245,185,92,0.12); border: 1px solid rgba(245,185,92,0.32);
+      color: var(--amber); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 640px; font-size: 0.98rem; line-height: 1.55; }
+    .toolbar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 26px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .search-in {
+      width: 100%; background: #0c0d11; border: 1px solid var(--border); color: var(--text);
+      padding: 12px 16px; border-radius: 10px; font-size: 0.94rem; outline: none;
+    }
+    .search-in:focus { border-color: var(--amber); }
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat.active, .cat:hover { background: var(--amber); color: #0b0c0f; border-color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--border-hi); box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+    .thumb {
+      position: relative; aspect-ratio: 16/10; background: #090a0d; overflow: hidden; cursor: pointer;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .badges {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .b-pbr {
+      background: rgba(11,12,15,0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(245,185,92,0.45); color: var(--amber);
+      padding: 3px 9px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600;
+    }
+    .b-sz {
+      background: rgba(11,12,15,0.82); backdrop-filter: blur(8px); color: #e2e5ee;
+      padding: 3px 9px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    }
+    .inspect-pill {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(11,12,15,0.86); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+    .body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .body h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+    .meta { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .abtn {
+      padding: 9px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
+      text-align: center; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text);
+    }
+    .abtn:hover { background: rgba(255,255,255,0.09); }
+    .abtn.dl { background: var(--amber); color: #0b0c0f; border-color: var(--amber); }
+    /* Studio 3D Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(5,6,9,0.88); backdrop-filter: blur(14px);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 920px; background: var(--surface); border: 1px solid var(--border-hi);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 36px 100px rgba(0,0,0,0.85);
+    }
+    .m-head {
+      display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;
+      border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+    }
+    .env-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .env-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 11px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .env-btn.active { background: var(--amber); color: #0b0c0f; border-color: var(--amber); }
+    model-viewer {
+      width: 100%; height: 470px; transition: background 0.35s ease;
+      background: radial-gradient(circle at 50% 42%, #2b2f3a 0%, #111319 65%, #07080b 100%);
+    }
+    .m-foot {
+      padding: 15px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--amber); color: #0b0c0f; padding: 10px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.84rem; z-index: 80; transition: transform 0.22s;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <div class="brand"><span class="brand-mark">A</span> AURA 3D VAULT</div>
+      <div class="nav-right">
+        <button class="btn btn-ghost" onclick="copyText(CATALOG_URL)">Copy AI JSON</button>
+        <a class="btn" href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill" id="statsPill">LOADING REALISTIC PBR VAULT...</div>
+        <h1>Realistic PBR 3D Assets</h1>
+        <p>Hand-filtered Sketchfab PBR Metalness `.glb` models for realistic 3D games — zero blocky toys. Click any card to inspect in the interactive 3D studio viewer with live lighting presets.</p>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input class="search-in" id="q" placeholder="Search realistic models (e.g. zombie, knight, ak74, bmw, lamborghini, mansion, rock, barrel)..." oninput="render()" />
+      <div class="cats" id="catTabs"></div>
+    </section>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="m-head">
+        <div>
+          <strong id="mTitle" style="font-size:1.05rem;">Model</strong>
+          <div id="mSub" style="font-size:0.78rem;color:var(--muted);"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="env-bar">
+            <button class="env-btn active" onclick="setEnv('obsidian', this)">Obsidian Studio</button>
+            <button class="env-btn" onclick="setEnv('showroom', this)">Clean Showroom</button>
+            <button class="env-btn" onclick="setEnv('sunset', this)">Golden Hour</button>
+            <button class="env-btn" onclick="setEnv('midnight', this)">Midnight Rim</button>
+          </div>
+          <button onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:1.35rem;cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <model-viewer id="mv" camera-controls auto-rotate shadow-intensity="1.2" shadow-softness="0.85" exposure="1.15" tone-mapping="aces" environment-image="neutral"></model-viewer>
+      <div class="m-foot">
+        <span id="mLic" style="font-size:0.78rem;color:var(--muted);"></span>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-ghost" id="mCopy">Copy .GLB URL</button>
+          <a class="btn" id="mDl" download>Download .GLB ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const CATALOG_URL = 'https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/catalog.json';
+    const ENVS = {
+      obsidian: { bg: 'radial-gradient(circle at 50% 42%, #2b2f3a 0%, #111319 65%, #07080b 100%)', exp: '1.15' },
+      showroom: { bg: 'radial-gradient(circle at 50% 40%, #e7e9ee 0%, #bfc5d0 70%, #98a0ae 100%)', exp: '1.05' },
+      sunset:   { bg: 'radial-gradient(circle at 50% 35%, #5c3a21 0%, #241612 65%, #0d0909 100%)', exp: '1.3' },
+      midnight: { bg: 'radial-gradient(circle at 50% 40%, #1d2c4f 0%, #0d1324 65%, #060810 100%)', exp: '1.2' },
+    };
+    let models = [], activeCat = 'all';
+
+    async function boot() {
+      const r = await fetch('./catalog.json').catch(() => fetch(CATALOG_URL));
+      const data = await r.json();
+      models = data.models || [];
+      document.getElementById('statsPill').textContent = `${data.total_models} REALISTIC SKETCHFAB PBR MODELS · ${data.total_size_mb} MB`;
+      const cats = ['all', ...Object.keys(data.categories || {})];
+      document.getElementById('catTabs').innerHTML = cats.map(c => {
+        const cnt = c === 'all' ? data.total_models : data.categories[c];
+        const label = c === 'all' ? 'All Realistic Models' : c.replace('-', ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+        return `<button class="cat ${c==='all'?'active':''}" onclick="setCat('${c}', this)">${label} (${cnt})</button>`;
+      }).join('');
+      render();
+    }
+
+    function setCat(c, btn) {
+      activeCat = c;
+      document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const q = (document.getElementById('q').value || '').toLowerCase().trim();
+      const list = models.filter(m => {
+        if (activeCat !== 'all' && m.category !== activeCat) return false;
+        if (q && !(m.name.toLowerCase().includes(q) || m.category.includes(q) || m.author.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('grid').innerHTML = list.map(m => `
+        <article class="card">
+          <div class="thumb" onclick="open3D('${m.id}')">
+            <img src="${m.thumbnail}" alt="${m.name}" loading="lazy" />
+            <div class="badges">
+              <span class="b-pbr">PBR · ${(m.faces/1000).toFixed(1)}K FACES</span>
+              <span class="b-sz">${m.size_mb} MB</span>
+            </div>
+            <span class="inspect-pill">3D Studio View ↻</span>
+          </div>
+          <div class="body">
+            <div>
+              <h3>${m.name}</h3>
+              <div class="meta"><span>by ${m.author}</span><span>${m.category}</span></div>
+            </div>
+            <div class="actions">
+              <button class="abtn" onclick="copyText('${m.raw_url}')">Copy GLB URL</button>
+              <a class="abtn dl" href="${m.raw_url}" download>Download .GLB</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setEnv(key, btn) {
+      document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mv = document.getElementById('mv');
+      mv.style.background = ENVS[key].bg;
+      mv.setAttribute('exposure', ENVS[key].exp);
+    }
+
+    function open3D(id) {
+      const m = models.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('mTitle').textContent = m.name;
+      document.getElementById('mSub').textContent = `${m.category} · ${(m.faces/1000).toFixed(1)}K faces · ${m.size_mb} MB PBR GLB`;
+      document.getElementById('mLic').textContent = `Creator: ${m.author} · ${m.license}`;
+      document.getElementById('mv').setAttribute('src', m.raw_url);
+      document.getElementById('mDl').setAttribute('href', m.raw_url);
+      document.getElementById('mCopy').onclick = () => copyText(m.raw_url);
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('mv').removeAttribute('src');
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+      const t = document.getElementById('toast');
+      t.textContent = 'Copied direct URL!';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1600);
+    }
+    boot();
+  </script>
+</body>
+</html>

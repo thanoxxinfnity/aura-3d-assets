@@ -210,7 +210,7 @@
           <button onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:1.35rem;cursor:pointer;">✕</button>
         </div>
       </div>
-      <model-viewer id="mv" camera-controls auto-rotate shadow-intensity="1.2" shadow-softness="0.85" exposure="1.15" tone-mapping="aces" environment-image="neutral"></model-viewer>
+      <model-viewer id="mv" camera-controls auto-rotate autoplay shadow-intensity="1.2" shadow-softness="0.85" exposure="1.15" tone-mapping="aces" environment-image="neutral"></model-viewer>
       <div class="m-foot">
         <span id="mLic" style="font-size:0.78rem;color:var(--muted);"></span>
         <div style="display:flex;gap:10px;">
@@ -265,7 +265,7 @@
           <div class="thumb" onclick="open3D('${m.id}')">
             <img src="${m.thumbnail}" alt="${m.name}" loading="lazy" />
             <div class="badges">
-              <span class="b-pbr">PBR · ${(m.faces/1000).toFixed(1)}K FACES</span>
+              <span class="b-pbr">${m.animated ? "ANIMATED · " : ""}PBR · ${(m.faces/1000).toFixed(1)}K</span>
               <span class="b-sz">${m.size_mb} MB</span>
             </div>
             <span class="inspect-pill">3D Studio View ↻</span>

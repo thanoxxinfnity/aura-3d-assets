@@ -1,35 +1,19 @@
 {
   "name": "Aura AI \u2014 Realistic PBR 3D Asset Vault (Sketchfab Edition)",
-  "version": "2.0.0",
+  "version": "3.1.0",
   "source": "Sketchfab Realistic PBR Only",
-  "total_models": 38,
-  "total_size_mb": 424.63,
+  "total_models": 80,
+  "total_size_mb": 611.82,
   "categories": {
-    "characters": 7,
     "small-props": 10,
     "enemies-monsters": 3,
-    "weapons": 5,
+    "characters": 4,
+    "weapons": 34,
     "vehicles": 5,
-    "buildings": 5,
-    "nature": 3
+    "buildings": 4,
+    "nature": 20
   },
   "models": [
-    {
-      "id": "sf-875528a7",
-      "name": "The Queen of Swords",
-      "category": "characters",
-      "faces": 179602,
-      "pbr": true,
-      "source": "Sketchfab",
-      "author": "SpatialNeglect",
-      "license": "CC Attribution-NonCommercial-ShareAlike",
-      "source_url": "https://sketchfab.com/3d-models/none-875528a70ac845d0a67775c288ed3f5a",
-      "size_kb": 15999.5,
-      "size_mb": 15.62,
-      "path": "models/characters/the-queen-of-swords-875528.glb",
-      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/the-queen-of-swords-875528.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/the-queen-of-swords-875528.glb"
-    },
     {
       "id": "sf-fddc4e68",
       "name": "CyberPunk Laptop Concept Design",
@@ -44,7 +28,8 @@
       "size_mb": 10.28,
       "path": "models/small-props/cyberpunk-laptop-concept-design-fddc4e.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/cyberpunk-laptop-concept-design-fddc4e.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/cyberpunk-laptop-concept-design-fddc4e.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/cyberpunk-laptop-concept-design-fddc4e.glb",
+      "animated": false
     },
     {
       "id": "sf-2ef4c45c",
@@ -60,7 +45,8 @@
       "size_mb": 5.56,
       "path": "models/enemies-monsters/thor-and-the-midgard-serpent-2ef4c4.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/thor-and-the-midgard-serpent-2ef4c4.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/enemies-monsters/thor-and-the-midgard-serpent-2ef4c4.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/enemies-monsters/thor-and-the-midgard-serpent-2ef4c4.glb",
+      "animated": false
     },
     {
       "id": "sf-799f8c45",
@@ -76,7 +62,8 @@
       "size_mb": 6.03,
       "path": "models/small-props/survival-guitar-backpack-799f8c.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/survival-guitar-backpack-799f8c.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/survival-guitar-backpack-799f8c.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/survival-guitar-backpack-799f8c.glb",
+      "animated": false
     },
     {
       "id": "sf-6ff73b06",
@@ -92,7 +79,8 @@
       "size_mb": 12.48,
       "path": "models/enemies-monsters/zombie-6ff73b.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/zombie-6ff73b.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/enemies-monsters/zombie-6ff73b.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/enemies-monsters/zombie-6ff73b.glb",
+      "animated": false
     },
     {
       "id": "sf-d2f9be4f",
@@ -108,7 +96,8 @@
       "size_mb": 4.74,
       "path": "models/enemies-monsters/zombie-monster-slasher-necromorph-d2f9be.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/zombie-monster-slasher-necromorph-d2f9be.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/enemies-monsters/zombie-monster-slasher-necromorph-d2f9be.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/enemies-monsters/zombie-monster-slasher-necromorph-d2f9be.glb",
+      "animated": false
     },
     {
       "id": "sf-573a1251",
@@ -124,7 +113,8 @@
       "size_mb": 14.74,
       "path": "models/characters/mira-573a12.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/mira-573a12.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/mira-573a12.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/mira-573a12.glb",
+      "animated": false
     },
     {
       "id": "sf-c1516dc3",
@@ -140,7 +130,8 @@
       "size_mb": 4.7,
       "path": "models/small-props/combat-vehicle-crewman-cvc-helmet-vietnam--c1516d.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/combat-vehicle-crewman-cvc-helmet-vietnam--c1516d.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/combat-vehicle-crewman-cvc-helmet-vietnam--c1516d.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/combat-vehicle-crewman-cvc-helmet-vietnam--c1516d.glb",
+      "animated": false
     },
     {
       "id": "sf-66df4b28",
@@ -156,39 +147,8 @@
       "size_mb": 9.72,
       "path": "models/characters/russian-soldier-66df4b.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/russian-soldier-66df4b.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/russian-soldier-66df4b.glb"
-    },
-    {
-      "id": "sf-e2208bdc",
-      "name": "Dark Knight",
-      "category": "characters",
-      "faces": 44037,
-      "pbr": true,
-      "source": "Sketchfab",
-      "author": "Nick Scott",
-      "license": "CC Attribution-NonCommercial",
-      "source_url": "https://sketchfab.com/3d-models/none-e2208bdc46304f6faa18728778986f35",
-      "size_kb": 14550.7,
-      "size_mb": 14.21,
-      "path": "models/characters/dark-knight-e2208b.glb",
-      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/dark-knight-e2208b.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/dark-knight-e2208b.glb"
-    },
-    {
-      "id": "sf-0affb343",
-      "name": "Knight Artorias",
-      "category": "characters",
-      "faces": 18968,
-      "pbr": true,
-      "source": "Sketchfab",
-      "author": "Samize",
-      "license": "CC Attribution-NonCommercial-ShareAlike",
-      "source_url": "https://sketchfab.com/3d-models/none-0affb3436519401db2bad31cfced95c1",
-      "size_kb": 15671.5,
-      "size_mb": 15.3,
-      "path": "models/characters/knight-artorias-0affb3.glb",
-      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/knight-artorias-0affb3.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/knight-artorias-0affb3.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/russian-soldier-66df4b.glb",
+      "animated": false
     },
     {
       "id": "sf-6cdd055b",
@@ -204,7 +164,8 @@
       "size_mb": 12.82,
       "path": "models/characters/medieval-knight-sculpture-game-ready-6cdd05.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/medieval-knight-sculpture-game-ready-6cdd05.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/medieval-knight-sculpture-game-ready-6cdd05.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/medieval-knight-sculpture-game-ready-6cdd05.glb",
+      "animated": false
     },
     {
       "id": "sf-94be8385",
@@ -220,7 +181,8 @@
       "size_mb": 14.43,
       "path": "models/weapons/fps-ak-74m-animations-94be83.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/fps-ak-74m-animations-94be83.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/fps-ak-74m-animations-94be83.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/fps-ak-74m-animations-94be83.glb",
+      "animated": true
     },
     {
       "id": "sf-8eea0d04",
@@ -236,7 +198,8 @@
       "size_mb": 7.86,
       "path": "models/weapons/ak74m-assault-rifle-8eea0d.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/ak74m-assault-rifle-8eea0d.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/ak74m-assault-rifle-8eea0d.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/ak74m-assault-rifle-8eea0d.glb",
+      "animated": false
     },
     {
       "id": "sf-960c8429",
@@ -252,7 +215,8 @@
       "size_mb": 15.43,
       "path": "models/weapons/1851-colt-navy-revolver-960c84.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/1851-colt-navy-revolver-960c84.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/1851-colt-navy-revolver-960c84.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/1851-colt-navy-revolver-960c84.glb",
+      "animated": false
     },
     {
       "id": "sf-c254bb8e",
@@ -268,7 +232,8 @@
       "size_mb": 4.8,
       "path": "models/weapons/revolver-navy-colt-1851-silver-c254bb.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/revolver-navy-colt-1851-silver-c254bb.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/revolver-navy-colt-1851-silver-c254bb.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/revolver-navy-colt-1851-silver-c254bb.glb",
+      "animated": false
     },
     {
       "id": "sf-26ccafad",
@@ -284,7 +249,8 @@
       "size_mb": 21.89,
       "path": "models/characters/cyber-samurai-26ccaf.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/cyber-samurai-26ccaf.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/cyber-samurai-26ccaf.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/characters/cyber-samurai-26ccaf.glb",
+      "animated": false
     },
     {
       "id": "sf-bc44272e",
@@ -300,7 +266,8 @@
       "size_mb": 6.19,
       "path": "models/weapons/silent-ash-bc4427.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/silent-ash-bc4427.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/silent-ash-bc4427.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/silent-ash-bc4427.glb",
+      "animated": false
     },
     {
       "id": "sf-ac3c7013",
@@ -316,7 +283,8 @@
       "size_mb": 13.31,
       "path": "models/vehicles/free-bmw-m3-e30-ac3c70.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/free-bmw-m3-e30-ac3c70.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/free-bmw-m3-e30-ac3c70.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/free-bmw-m3-e30-ac3c70.glb",
+      "animated": false
     },
     {
       "id": "sf-9c5c1a73",
@@ -332,7 +300,8 @@
       "size_mb": 17.92,
       "path": "models/vehicles/triumph-spitfire-mkiii-9c5c1a.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/triumph-spitfire-mkiii-9c5c1a.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/triumph-spitfire-mkiii-9c5c1a.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/triumph-spitfire-mkiii-9c5c1a.glb",
+      "animated": false
     },
     {
       "id": "sf-ff0eb224",
@@ -348,7 +317,8 @@
       "size_mb": 15.57,
       "path": "models/vehicles/lamborghini-gallardo-2010-ff0eb2.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/lamborghini-gallardo-2010-ff0eb2.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/lamborghini-gallardo-2010-ff0eb2.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/lamborghini-gallardo-2010-ff0eb2.glb",
+      "animated": false
     },
     {
       "id": "sf-283aa589",
@@ -364,7 +334,8 @@
       "size_mb": 18.72,
       "path": "models/vehicles/the-terminus-enforcer-283aa5.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/the-terminus-enforcer-283aa5.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/the-terminus-enforcer-283aa5.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/the-terminus-enforcer-283aa5.glb",
+      "animated": false
     },
     {
       "id": "sf-99290272",
@@ -380,7 +351,8 @@
       "size_mb": 7.34,
       "path": "models/vehicles/cyberpunk-bike-concept-design-992902.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/cyberpunk-bike-concept-design-992902.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/cyberpunk-bike-concept-design-992902.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/vehicles/cyberpunk-bike-concept-design-992902.glb",
+      "animated": false
     },
     {
       "id": "sf-be6edd62",
@@ -396,7 +368,8 @@
       "size_mb": 13.28,
       "path": "models/buildings/worn-shed-pbr-game-ready-be6edd.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/worn-shed-pbr-game-ready-be6edd.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/worn-shed-pbr-game-ready-be6edd.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/worn-shed-pbr-game-ready-be6edd.glb",
+      "animated": false
     },
     {
       "id": "sf-94e1f8e8",
@@ -412,23 +385,8 @@
       "size_mb": 8.01,
       "path": "models/buildings/haunted-mansion-94e1f8.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/haunted-mansion-94e1f8.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/haunted-mansion-94e1f8.glb"
-    },
-    {
-      "id": "sf-71b1b423",
-      "name": "Dilapidated Wooden Spiral Staircase",
-      "category": "buildings",
-      "faces": 8070,
-      "pbr": true,
-      "source": "Sketchfab",
-      "author": "Orpind",
-      "license": "CC Attribution-NonCommercial-NoDerivs",
-      "source_url": "https://sketchfab.com/3d-models/none-71b1b423f78b40a1b672046122cf508d",
-      "size_kb": 8046.6,
-      "size_mb": 7.86,
-      "path": "models/buildings/dilapidated-wooden-spiral-staircase-71b1b4.glb",
-      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/dilapidated-wooden-spiral-staircase-71b1b4.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/dilapidated-wooden-spiral-staircase-71b1b4.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/haunted-mansion-94e1f8.glb",
+      "animated": false
     },
     {
       "id": "sf-08a018e4",
@@ -444,7 +402,8 @@
       "size_mb": 21.19,
       "path": "models/buildings/fantastic-castle-08a018.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/fantastic-castle-08a018.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/fantastic-castle-08a018.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/fantastic-castle-08a018.glb",
+      "animated": false
     },
     {
       "id": "sf-845565ca",
@@ -460,7 +419,8 @@
       "size_mb": 12.81,
       "path": "models/buildings/medieval-door-845565.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/medieval-door-845565.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/medieval-door-845565.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/buildings/medieval-door-845565.glb",
+      "animated": false
     },
     {
       "id": "sf-8f98988a",
@@ -476,7 +436,8 @@
       "size_mb": 9.19,
       "path": "models/small-props/gyeongbokgung-geunjeongjeon-throne-chair-8f9898.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/gyeongbokgung-geunjeongjeon-throne-chair-8f9898.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/gyeongbokgung-geunjeongjeon-throne-chair-8f9898.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/gyeongbokgung-geunjeongjeon-throne-chair-8f9898.glb",
+      "animated": false
     },
     {
       "id": "sf-eca72dd7",
@@ -492,7 +453,8 @@
       "size_mb": 5.13,
       "path": "models/nature/pine-tree-fallen-trunk-scan-01-eca72d.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/pine-tree-fallen-trunk-scan-01-eca72d.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/pine-tree-fallen-trunk-scan-01-eca72d.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/pine-tree-fallen-trunk-scan-01-eca72d.glb",
+      "animated": false
     },
     {
       "id": "sf-d1f2ce6f",
@@ -508,7 +470,8 @@
       "size_mb": 8.82,
       "path": "models/nature/cliff-rock-boulder-field-d1f2ce.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/cliff-rock-boulder-field-d1f2ce.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/cliff-rock-boulder-field-d1f2ce.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/cliff-rock-boulder-field-d1f2ce.glb",
+      "animated": false
     },
     {
       "id": "sf-70fd18ec",
@@ -524,7 +487,8 @@
       "size_mb": 3.08,
       "path": "models/nature/rock-boulder-2-game-ready-asset-70fd18.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/rock-boulder-2-game-ready-asset-70fd18.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/rock-boulder-2-game-ready-asset-70fd18.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/rock-boulder-2-game-ready-asset-70fd18.glb",
+      "animated": false
     },
     {
       "id": "sf-ddecbe45",
@@ -540,7 +504,8 @@
       "size_mb": 4.12,
       "path": "models/small-props/wooden-boxes-ddecbe.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/wooden-boxes-ddecbe.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/wooden-boxes-ddecbe.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/wooden-boxes-ddecbe.glb",
+      "animated": false
     },
     {
       "id": "sf-60bff01e",
@@ -556,7 +521,8 @@
       "size_mb": 17.83,
       "path": "models/small-props/asset-map-type-battlefield-v-60bff0.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/asset-map-type-battlefield-v-60bff0.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/asset-map-type-battlefield-v-60bff0.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/asset-map-type-battlefield-v-60bff0.glb",
+      "animated": false
     },
     {
       "id": "sf-3e9093b6",
@@ -572,7 +538,8 @@
       "size_mb": 3.4,
       "path": "models/small-props/victorian-row-boat-3e9093.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/victorian-row-boat-3e9093.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/victorian-row-boat-3e9093.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/victorian-row-boat-3e9093.glb",
+      "animated": false
     },
     {
       "id": "sf-e0417d1e",
@@ -588,7 +555,8 @@
       "size_mb": 8.4,
       "path": "models/small-props/japanese-stone-lantern-e0417d.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/japanese-stone-lantern-e0417d.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/japanese-stone-lantern-e0417d.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/japanese-stone-lantern-e0417d.glb",
+      "animated": false
     },
     {
       "id": "sf-1009f5c5",
@@ -604,7 +572,8 @@
       "size_mb": 17.53,
       "path": "models/small-props/barrels-1009f5.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/barrels-1009f5.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/barrels-1009f5.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/barrels-1009f5.glb",
+      "animated": false
     },
     {
       "id": "sf-dda4e35b",
@@ -620,7 +589,790 @@
       "size_mb": 14.31,
       "path": "models/small-props/graffiti-railway-tank-dda4e3.glb",
       "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/graffiti-railway-tank-dda4e3.jpg",
-      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/graffiti-railway-tank-dda4e3.glb"
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/small-props/graffiti-railway-tank-dda4e3.glb",
+      "animated": false
+    },
+    {
+      "id": "sf-f32fe062",
+      "name": "AR-181",
+      "category": "weapons",
+      "faces": 4584,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Frostoise",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-f32fe06215434fb2a159d29343079a1e",
+      "size_kb": 8211.7,
+      "size_mb": 8.02,
+      "path": "models/weapons/ar-181-f32fe0.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/ar-181-f32fe0.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/ar-181-f32fe0.glb"
+    },
+    {
+      "id": "sf-07065c43",
+      "name": "AK-47S",
+      "category": "weapons",
+      "faces": 6976,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Frostoise",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-07065c43bdb2459ca8faf7a99b075b9b",
+      "size_kb": 4540.9,
+      "size_mb": 4.43,
+      "path": "models/weapons/ak-47s-07065c.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/ak-47s-07065c.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/ak-47s-07065c.glb"
+    },
+    {
+      "id": "sf-1b91aca4",
+      "name": "Heavy Assault Rifle",
+      "category": "weapons",
+      "faces": 47267,
+      "pbr": true,
+      "animated": true,
+      "source": "Sketchfab",
+      "author": "valerij1987",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-1b91aca44b65417f957d9ec30ce8ee19",
+      "size_kb": 9542.1,
+      "size_mb": 9.32,
+      "path": "models/weapons/heavy-assault-rifle-1b91ac.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/heavy-assault-rifle-1b91ac.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/heavy-assault-rifle-1b91ac.glb"
+    },
+    {
+      "id": "sf-339d0f7b",
+      "name": "M16 Assault Rifle",
+      "category": "weapons",
+      "faces": 21688,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "SpatialNeglect",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-339d0f7b21024387853dd926a5d51b50",
+      "size_kb": 4942.2,
+      "size_mb": 4.83,
+      "path": "models/weapons/m16-assault-rifle-339d0f.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/m16-assault-rifle-339d0f.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/m16-assault-rifle-339d0f.glb"
+    },
+    {
+      "id": "sf-429b6ef8",
+      "name": "SLR AR-15",
+      "category": "weapons",
+      "faces": 41575,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "AlexFinsher",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-429b6ef8516b46dca8992e78c4bf7a55",
+      "size_kb": 10522.6,
+      "size_mb": 10.28,
+      "path": "models/weapons/slr-ar-15-429b6e.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/slr-ar-15-429b6e.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/slr-ar-15-429b6e.glb"
+    },
+    {
+      "id": "sf-4b38c160",
+      "name": "AR-H470",
+      "category": "weapons",
+      "faces": 4698,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Frostoise",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-4b38c160243743d681d6fdaf3bd77ddb",
+      "size_kb": 7326.5,
+      "size_mb": 7.15,
+      "path": "models/weapons/ar-h470-4b38c1.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/ar-h470-4b38c1.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/ar-h470-4b38c1.glb"
+    },
+    {
+      "id": "sf-2d1bef3a",
+      "name": "Sci-FI Sniper Rifle",
+      "category": "weapons",
+      "faces": 31152,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Matija \u0160vaco",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-2d1bef3aa9ae47c5aee26cc3f032ab31",
+      "size_kb": 4327.6,
+      "size_mb": 4.23,
+      "path": "models/weapons/sci-fi-sniper-rifle-2d1bef.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/sci-fi-sniper-rifle-2d1bef.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/sci-fi-sniper-rifle-2d1bef.glb"
+    },
+    {
+      "id": "sf-cdefd833",
+      "name": "Sniper",
+      "category": "weapons",
+      "faces": 13087,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "DJMaesen",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-cdefd833b4b5407ba32c53c9e7f50cae",
+      "size_kb": 4533.2,
+      "size_mb": 4.43,
+      "path": "models/weapons/sniper-cdefd8.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/sniper-cdefd8.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/sniper-cdefd8.glb"
+    },
+    {
+      "id": "sf-18e1f602",
+      "name": "VSS Vintorez",
+      "category": "weapons",
+      "faces": 18041,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Artem Goyko",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-18e1f60286d346728f650984f4ae70aa",
+      "size_kb": 4815.8,
+      "size_mb": 4.7,
+      "path": "models/weapons/vss-vintorez-18e1f6.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/vss-vintorez-18e1f6.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/vss-vintorez-18e1f6.glb"
+    },
+    {
+      "id": "sf-cd3b2587",
+      "name": "Wild West Sniper Rifle (Free)",
+      "category": "weapons",
+      "faces": 19804,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Matija \u0160vaco",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-cd3b25872bce4dabb30d1a6c17b45851",
+      "size_kb": 4033.3,
+      "size_mb": 3.94,
+      "path": "models/weapons/wild-west-sniper-rifle-free-cd3b25.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/wild-west-sniper-rifle-free-cd3b25.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/wild-west-sniper-rifle-free-cd3b25.glb"
+    },
+    {
+      "id": "sf-e520b234",
+      "name": "Sniper rifle GameReady Free",
+      "category": "weapons",
+      "faces": 15383,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "pashtetuser",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-e520b234140049e7890db0b6c29d3925",
+      "size_kb": 3355.2,
+      "size_mb": 3.28,
+      "path": "models/weapons/sniper-rifle-gameready-free-e520b2.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/sniper-rifle-gameready-free-e520b2.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/sniper-rifle-gameready-free-e520b2.glb"
+    },
+    {
+      "id": "sf-3d031dfe",
+      "name": "Saiga-9mm",
+      "category": "weapons",
+      "faces": 24320,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "rwroclav",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-3d031dfeb2ad45beb19e89977225a631",
+      "size_kb": 9272.7,
+      "size_mb": 9.06,
+      "path": "models/weapons/saiga-9mm-3d031d.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/saiga-9mm-3d031d.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/saiga-9mm-3d031d.glb"
+    },
+    {
+      "id": "sf-7e472e24",
+      "name": "M4 Super 90 (JW2) Brand-Friendly version",
+      "category": "weapons",
+      "faces": 25345,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "8sianDude",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-7e472e24152246708cac8b6f1613c7a8",
+      "size_kb": 5839.3,
+      "size_mb": 5.7,
+      "path": "models/weapons/m4-super-90-jw2-brand-friendly-version-7e472e.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/m4-super-90-jw2-brand-friendly-version-7e472e.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/m4-super-90-jw2-brand-friendly-version-7e472e.glb"
+    },
+    {
+      "id": "sf-a564c7b0",
+      "name": "Quad Barrel Shotgun",
+      "category": "weapons",
+      "faces": 27601,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "soidev",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-a564c7b0d4194577baf49e6c5066635d",
+      "size_kb": 6948.4,
+      "size_mb": 6.79,
+      "path": "models/weapons/quad-barrel-shotgun-a564c7.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/quad-barrel-shotgun-a564c7.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/quad-barrel-shotgun-a564c7.glb"
+    },
+    {
+      "id": "sf-9f647643",
+      "name": "Classic Shotgun - Remington M31",
+      "category": "weapons",
+      "faces": 9214,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "minghauLoh",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-9f64764395c54cc7a67fd8a29b9dbabf",
+      "size_kb": 3787.1,
+      "size_mb": 3.7,
+      "path": "models/weapons/classic-shotgun---remington-m31-9f6476.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/classic-shotgun---remington-m31-9f6476.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/classic-shotgun---remington-m31-9f6476.glb"
+    },
+    {
+      "id": "sf-6db0ad47",
+      "name": "Remington 870 Shotgun",
+      "category": "weapons",
+      "faces": 6202,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Andrei Milin",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-6db0ad4764d14eee8f063eea3600071b",
+      "size_kb": 2848.9,
+      "size_mb": 2.78,
+      "path": "models/weapons/remington-870-shotgun-6db0ad.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/remington-870-shotgun-6db0ad.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/remington-870-shotgun-6db0ad.glb"
+    },
+    {
+      "id": "sf-5124e7fe",
+      "name": "9 mm",
+      "category": "weapons",
+      "faces": 3740,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Slava Zemlyanik",
+      "license": "Free Standard",
+      "source_url": "https://sketchfab.com/3d-models/none-5124e7fe60fb4d3ab62460609d23f365",
+      "size_kb": 5326.9,
+      "size_mb": 5.2,
+      "path": "models/weapons/9-mm-5124e7.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/9-mm-5124e7.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/9-mm-5124e7.glb"
+    },
+    {
+      "id": "sf-b750ee38",
+      "name": "Halo 2 anniversary - SMG",
+      "category": "weapons",
+      "faces": 32048,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "McCarthy3D",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-b750ee3892c1427ab9e768313ba38f6d",
+      "size_kb": 5941.1,
+      "size_mb": 5.8,
+      "path": "models/weapons/halo-2-anniversary---smg-b750ee.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/halo-2-anniversary---smg-b750ee.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/halo-2-anniversary---smg-b750ee.glb"
+    },
+    {
+      "id": "sf-26adfd63",
+      "name": "Colt M1911",
+      "category": "weapons",
+      "faces": 2059,
+      "pbr": true,
+      "animated": true,
+      "source": "Sketchfab",
+      "author": "Ole Gunnar Isager",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-26adfd631730494ab0fc80c806eada77",
+      "size_kb": 3573.6,
+      "size_mb": 3.49,
+      "path": "models/weapons/colt-m1911-26adfd.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/colt-m1911-26adfd.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/colt-m1911-26adfd.glb"
+    },
+    {
+      "id": "sf-bee02e85",
+      "name": "Drakefire Pistol",
+      "category": "weapons",
+      "faces": 10148,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Teliri",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-bee02e85f22d4eaaa3c0144f11204843",
+      "size_kb": 3759.3,
+      "size_mb": 3.67,
+      "path": "models/weapons/drakefire-pistol-bee02e.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/drakefire-pistol-bee02e.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/drakefire-pistol-bee02e.glb"
+    },
+    {
+      "id": "sf-bccd75a0",
+      "name": "Pistol with Engravings",
+      "category": "weapons",
+      "faces": 6129,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "SpatialNeglect",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-bccd75a0016d49448243135a56facb96",
+      "size_kb": 3992.7,
+      "size_mb": 3.9,
+      "path": "models/weapons/pistol-with-engravings-bccd75.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/pistol-with-engravings-bccd75.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/pistol-with-engravings-bccd75.glb"
+    },
+    {
+      "id": "sf-99c0af8a",
+      "name": "RPG 7 ( Free Model )",
+      "category": "weapons",
+      "faces": 13623,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "javadbayat",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-99c0af8a1803490a86edc48cd3bfc700",
+      "size_kb": 10306.4,
+      "size_mb": 10.06,
+      "path": "models/weapons/rpg-7-free-model-99c0af.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/rpg-7-free-model-99c0af.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/rpg-7-free-model-99c0af.glb"
+    },
+    {
+      "id": "sf-46343925",
+      "name": "M18 Smoke Grenade",
+      "category": "weapons",
+      "faces": 5112,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Vanillatography",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-46343925ad0e47cf927e66da7953c372",
+      "size_kb": 4265.3,
+      "size_mb": 4.17,
+      "path": "models/weapons/m18-smoke-grenade-463439.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/m18-smoke-grenade-463439.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/m18-smoke-grenade-463439.glb"
+    },
+    {
+      "id": "sf-aab8132d",
+      "name": "Sci-Fi Grenade",
+      "category": "weapons",
+      "faces": 9150,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "ap3ndix",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-aab8132d586b471ea6179ef97858ecb3",
+      "size_kb": 4830.9,
+      "size_mb": 4.72,
+      "path": "models/weapons/sci-fi-grenade-aab813.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/sci-fi-grenade-aab813.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/sci-fi-grenade-aab813.glb"
+    },
+    {
+      "id": "sf-3dbda8fe",
+      "name": "M84 Stun Grenade \"Flashbang\"",
+      "category": "weapons",
+      "faces": 11424,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Vanillatography",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-3dbda8fe68ff4efdbf59f7d414c5619c",
+      "size_kb": 4175.9,
+      "size_mb": 4.08,
+      "path": "models/weapons/m84-stun-grenade-flashbang-3dbda8.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/m84-stun-grenade-flashbang-3dbda8.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/m84-stun-grenade-flashbang-3dbda8.glb"
+    },
+    {
+      "id": "sf-5fb33383",
+      "name": "Tactical Knife",
+      "category": "weapons",
+      "faces": 2194,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "lunea",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-5fb333837f1343caa6a0e80a46b68ac1",
+      "size_kb": 6244.9,
+      "size_mb": 6.1,
+      "path": "models/weapons/tactical-knife-5fb333.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/tactical-knife-5fb333.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/tactical-knife-5fb333.glb"
+    },
+    {
+      "id": "sf-dbad940f",
+      "name": "Tactical knife",
+      "category": "weapons",
+      "faces": 7938,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "TristanGybels",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-dbad940f2f284db18065cee66d3bcb12",
+      "size_kb": 3804.6,
+      "size_mb": 3.72,
+      "path": "models/weapons/tactical-knife-dbad94.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/tactical-knife-dbad94.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/tactical-knife-dbad94.glb"
+    },
+    {
+      "id": "sf-d1a8f75e",
+      "name": "Cyberpunk Knife",
+      "category": "weapons",
+      "faces": 17540,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "re1monsen",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-d1a8f75e93eb42e6b3ba0b72a573611d",
+      "size_kb": 4381.3,
+      "size_mb": 4.28,
+      "path": "models/weapons/cyberpunk-knife-d1a8f7.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/cyberpunk-knife-d1a8f7.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/cyberpunk-knife-d1a8f7.glb"
+    },
+    {
+      "id": "sf-4a928833",
+      "name": "Tactical Knife",
+      "category": "weapons",
+      "faces": 31296,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "re1monsen",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-4a92883371414d22b61c31e1bf311927",
+      "size_kb": 6332.9,
+      "size_mb": 6.18,
+      "path": "models/weapons/tactical-knife-4a9288.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/tactical-knife-4a9288.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/weapons/tactical-knife-4a9288.glb"
+    },
+    {
+      "id": "sf-d3d721d3",
+      "name": "Control Box",
+      "category": "nature",
+      "faces": 12098,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Epic_Tree_Store",
+      "license": "CC Attribution-ShareAlike",
+      "source_url": "https://sketchfab.com/3d-models/none-d3d721d3f52a4a12a39c1f81cec56e45",
+      "size_kb": 1429.1,
+      "size_mb": 1.4,
+      "path": "models/nature/control-box-d3d721.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/control-box-d3d721.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/control-box-d3d721.glb"
+    },
+    {
+      "id": "sf-f64c9197",
+      "name": "Scanned Dead Tree & Fungus 8K",
+      "category": "nature",
+      "faces": 30000,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "NNihad",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-f64c9197ce4141ffb6f5357a665efba8",
+      "size_kb": 4245.9,
+      "size_mb": 4.15,
+      "path": "models/nature/scanned-dead-tree-fungus-8k-f64c91.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/scanned-dead-tree-fungus-8k-f64c91.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/scanned-dead-tree-fungus-8k-f64c91.glb"
+    },
+    {
+      "id": "sf-39bdebfe",
+      "name": "Acorn Knopper Gall",
+      "category": "nature",
+      "faces": 24455,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Thomas Flynn",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-39bdebfea6db4a21a91144d61c03ed8c",
+      "size_kb": 2178.0,
+      "size_mb": 2.13,
+      "path": "models/nature/acorn-knopper-gall-39bdeb.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/acorn-knopper-gall-39bdeb.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/acorn-knopper-gall-39bdeb.glb"
+    },
+    {
+      "id": "sf-e39e9e05",
+      "name": "Game Ready Tree Stump 3d scan Unreal Unity",
+      "category": "nature",
+      "faces": 16256,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Andrew",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-e39e9e05685a46bd9881215bf1fb9984",
+      "size_kb": 3687.3,
+      "size_mb": 3.6,
+      "path": "models/nature/game-ready-tree-stump-3d-scan-unreal-unity-e39e9e.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/game-ready-tree-stump-3d-scan-unreal-unity-e39e9e.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/game-ready-tree-stump-3d-scan-unreal-unity-e39e9e.glb"
+    },
+    {
+      "id": "sf-52572b80",
+      "name": "Scanned Abandoned Bike in Forest",
+      "category": "nature",
+      "faces": 29907,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "NNihad",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-52572b801b0f4dd39ca35488d9b6d04d",
+      "size_kb": 4720.5,
+      "size_mb": 4.61,
+      "path": "models/nature/scanned-abandoned-bike-in-forest-52572b.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/scanned-abandoned-bike-in-forest-52572b.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/scanned-abandoned-bike-in-forest-52572b.glb"
+    },
+    {
+      "id": "sf-3db9e249",
+      "name": "Gyeongbokgung_Sajeongjeon_Throne",
+      "category": "nature",
+      "faces": 110140,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "KOREA HERITAGE SERVICE [KHS]",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-3db9e2490ad5454f939ec4cb79c544b2",
+      "size_kb": 7510.1,
+      "size_mb": 7.33,
+      "path": "models/nature/gyeongbokgung-sajeongjeon-throne-3db9e2.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/gyeongbokgung-sajeongjeon-throne-3db9e2.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/gyeongbokgung-sajeongjeon-throne-3db9e2.glb"
+    },
+    {
+      "id": "sf-d737c113",
+      "name": "Gyeongbokgung_Sajeongjeon_King's Chair",
+      "category": "nature",
+      "faces": 18776,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "KOREA HERITAGE SERVICE [KHS]",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-d737c1135c29419481a24281f0edfdf0",
+      "size_kb": 7124.3,
+      "size_mb": 6.96,
+      "path": "models/nature/gyeongbokgung-sajeongjeon-king-s-chair-d737c1.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/gyeongbokgung-sajeongjeon-king-s-chair-d737c1.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/gyeongbokgung-sajeongjeon-king-s-chair-d737c1.glb"
+    },
+    {
+      "id": "sf-4a26f686",
+      "name": "Pine with awkward teenage face",
+      "category": "nature",
+      "faces": 1670,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "DreamsOfDecay",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-4a26f686bc624d66a66cc25188dcab06",
+      "size_kb": 3053.9,
+      "size_mb": 2.98,
+      "path": "models/nature/pine-with-awkward-teenage-face-4a26f6.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/pine-with-awkward-teenage-face-4a26f6.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/pine-with-awkward-teenage-face-4a26f6.glb"
+    },
+    {
+      "id": "sf-a62ca9b9",
+      "name": "Rock Cliff ( Tir\u00e1n - Moa\u00f1a)",
+      "category": "nature",
+      "faces": 47835,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Alexandre Gonz\u00e1lez Rivas",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-a62ca9b92f844da18303f49a36839c2a",
+      "size_kb": 6883.3,
+      "size_mb": 6.72,
+      "path": "models/nature/rock-cliff-tir-n---moa-a-a62ca9.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/rock-cliff-tir-n---moa-a-a62ca9.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/rock-cliff-tir-n---moa-a-a62ca9.glb"
+    },
+    {
+      "id": "sf-3541ce51",
+      "name": "Black Abstract",
+      "category": "nature",
+      "faces": 9438,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "YadroGames",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-3541ce51ba1c447db94625e9bc0c9e24",
+      "size_kb": 3705.3,
+      "size_mb": 3.62,
+      "path": "models/nature/black-abstract-3541ce.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/black-abstract-3541ce.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/black-abstract-3541ce.glb"
+    },
+    {
+      "id": "sf-298ba84b",
+      "name": "Alaskan Cliff Rock Chunk 7 Free",
+      "category": "nature",
+      "faces": 29996,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Titaniumwhitefx",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-298ba84ba6894296acae7f4a6fcf69e5",
+      "size_kb": 5284.8,
+      "size_mb": 5.16,
+      "path": "models/nature/alaskan-cliff-rock-chunk-7-free-298ba8.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/alaskan-cliff-rock-chunk-7-free-298ba8.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/alaskan-cliff-rock-chunk-7-free-298ba8.glb"
+    },
+    {
+      "id": "sf-38a50e8b",
+      "name": "Beach Stone Rocks Scan",
+      "category": "nature",
+      "faces": 29926,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Pers Scans",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-38a50e8b21e545c8b1affbebdc92d160",
+      "size_kb": 5424.5,
+      "size_mb": 5.3,
+      "path": "models/nature/beach-stone-rocks-scan-38a50e.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/beach-stone-rocks-scan-38a50e.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/beach-stone-rocks-scan-38a50e.glb"
+    },
+    {
+      "id": "sf-a0711981",
+      "name": "Realistic Rock Wall Structure",
+      "category": "nature",
+      "faces": 40000,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "mohamedhussien",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-a07119813c404350bd03db5c570271b8",
+      "size_kb": 7851.1,
+      "size_mb": 7.67,
+      "path": "models/nature/realistic-rock-wall-structure-a07119.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/realistic-rock-wall-structure-a07119.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/realistic-rock-wall-structure-a07119.glb"
+    },
+    {
+      "id": "sf-3406cbca",
+      "name": "Mossy Rock",
+      "category": "nature",
+      "faces": 3862,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Juliaaa",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-3406cbca74b2468a85188d15ba2d8e86",
+      "size_kb": 2187.8,
+      "size_mb": 2.14,
+      "path": "models/nature/mossy-rock-3406cb.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/mossy-rock-3406cb.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/mossy-rock-3406cb.glb"
+    },
+    {
+      "id": "sf-30bc3e88",
+      "name": "Mossy rock pack",
+      "category": "nature",
+      "faces": 4038,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "BigAngrySkyGames",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-30bc3e883739403a9fde8c97b1d63471",
+      "size_kb": 9662.4,
+      "size_mb": 9.44,
+      "path": "models/nature/mossy-rock-pack-30bc3e.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/mossy-rock-pack-30bc3e.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/mossy-rock-pack-30bc3e.glb"
+    },
+    {
+      "id": "sf-d1a468f6",
+      "name": "Mossbound Archway 3d model free",
+      "category": "nature",
+      "faces": 31478,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "iGauravRajput",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-d1a468f673d2468e91aea7ddeb5de731",
+      "size_kb": 5231.0,
+      "size_mb": 5.11,
+      "path": "models/nature/mossbound-archway-3d-model-free-d1a468.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/mossbound-archway-3d-model-free-d1a468.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/mossbound-archway-3d-model-free-d1a468.glb"
+    },
+    {
+      "id": "sf-6fe805ae",
+      "name": "Mountain with Lush Green Peaks",
+      "category": "nature",
+      "faces": 12542,
+      "pbr": true,
+      "animated": false,
+      "source": "Sketchfab",
+      "author": "Inditrion Dradnon",
+      "license": "CC Attribution",
+      "source_url": "https://sketchfab.com/3d-models/none-6fe805ae7d4c474d844761d5e01cde14",
+      "size_kb": 3985.3,
+      "size_mb": 3.89,
+      "path": "models/nature/mountain-with-lush-green-peaks-6fe805.glb",
+      "thumbnail": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/thumbs/mountain-with-lush-green-peaks-6fe805.jpg",
+      "raw_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/models/nature/mountain-with-lush-green-peaks-6fe805.glb"
     }
   ]
 }

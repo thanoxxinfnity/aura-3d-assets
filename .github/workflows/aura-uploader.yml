@@ -1,0 +1,42 @@
+name: Aura bulk uploader
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+concurrency:
+  group: aura-uploader
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Check Sketchfab token
+        id: chk
+        env:
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+        run: |
+          if [ -z "$SKETCHFAB_TOKEN" ]; then echo "SKETCHFAB_TOKEN repo secret missing"; echo "ok=0" >> $GITHUB_OUTPUT; exit 0; fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Token $SKETCHFAB_TOKEN" https://api.sketchfab.com/v3/me)
+          echo "sketchfab /v3/me -> $code"; [ "$code" = "200" ] && echo "ok=1" >> $GITHUB_OUTPUT || echo "ok=0" >> $GITHUB_OUTPUT
+      - name: Anime models (idx 78+)
+        if: steps.chk.outputs.ok == '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+          AURA_WORK: /mnt/aura
+        run: |
+          sudo mkdir -p /mnt/aura && sudo chown $USER /mnt/aura
+          python3 tools/aura_uploader.py anime --pull-state --max-seconds 9600
+      - name: Realistic PBR models (idx 0+)
+        if: steps.chk.outputs.ok == '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+          AURA_WORK: /mnt/aura
+        run: python3 tools/aura_uploader.py models --pull-state --max-seconds 9000

@@ -1,840 +1,1971 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA VAULT v4 — 1208 PBR, 1202 Anime, 1200+ Prompts, 1200+ Skills</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <style>
-    :root, [data-theme="light"] {
-      --bg: #F3EDE2;
-      --bg-deep: #EAE2D3;
-      --sidebar: #F8F3EA;
-      --surface: #FBF8F1;
-      --surface-card: #FFFFFF;
-      --topbar: #263037;
-      --topbar-line: #1B2328;
-      --espresso: #3C2617;
-      --ink: #24292E;
-      --ink-soft: #5C6268;
-      --ink-muted: #7C8187;
-      --line: #DCD3C4;
-      --dot: rgba(60, 38, 23, 0.065);
-      --amber-1: #D99B56;
-      --amber-2: #A96B33;
-      --amber-glow: #E5A960;
-      --slate-1: #52666F;
-      --slate-2: #36454C;
-      --panel-dark: #232E36;
-      --panel-dark-2: #1A232A;
-      --panel-border: #485863;
-      --radius-lg: 14px;
-      --radius-pill: 999px;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --sidebar-w: 62px;
-      --topbar-h: 50px;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>Aura 3D Asset Vault — Game Dev Archive</title>
+<link rel="icon" type="image/png" href="aura-emblem.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* 2D Archival Light Theme (matching reference mockups) */
+    --bg: #f4efe6;
+    --bg-elevated: #faf7f2;
+    --surface: #ffffff;
+    --surface-muted: #ebe4d7;
+    --border: #d8cebd;
+    --border-strong: #c2b59f;
+    --text: #22282f;
+    --text-muted: #5c6670;
+    --text-invert: #faf7f2;
 
-    [data-theme="dark"] {
-      --bg: #151B20;
-      --bg-deep: #1E272E;
-      --sidebar: #182026;
-      --surface: #1F2830;
-      --surface-card: #242F38;
-      --topbar: #101519;
-      --topbar-line: #0A0D10;
-      --espresso: #F4EAD9;
-      --ink: #E8E2D7;
-      --ink-soft: #B4BEC6;
-      --ink-muted: #86929C;
-      --line: #313E48;
-      --dot: rgba(229, 169, 96, 0.07);
-      --slate-1: #34444E;
-      --slate-2: #222D34;
-    }
+    --slate-card: #3b4c56;
+    --slate-card-dark: #2c3942;
+    --slate-border: #253139;
+    --copper-1: #cc8e4d;
+    --copper-2: #9b5e2e;
+    --copper-glow: rgba(204, 142, 77, 0.28);
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; min-height: 100vh;
-      font-family: var(--font-sans); color: var(--ink);
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 22px 22px;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+    --cat-weapons: #b87333;
+    --cat-weapons-bg: #fdf2e4;
+    --cat-nature: #3a5a40;
+    --cat-characters: #3b586a;
+    --cat-enemies: #8c3b2b;
+    --cat-props: #9e712a;
+    --cat-vehicles: #3c6278;
+    --cat-buildings: #46545e;
 
-    .topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h); z-index: 70;
-      background: var(--topbar); border-bottom: 1px solid var(--topbar-line);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; gap: 8px; color: #EAE4D8;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
-    }
-    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .menu-btn {
-      display: none; width: 32px; height: 32px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
-      color: #F4EFE6; cursor: pointer; align-items: center; justify-content: center;
-    }
-    .window-dots { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .wdot { width: 10px; height: 10px; border-radius: 50%; }
-    .wdot.r { background: #E06A5B; } .wdot.y { background: #E3B058; } .wdot.g { background: #64B374; }
-    .topbar-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: #E5DCCC; white-space: nowrap; }
+    --rail-bg: #faf7f2;
+    --rail-border: #ddd3c3;
+    --shadow-sm: 0 2px 6px rgba(28, 34, 40, 0.08);
+    --shadow-md: 0 8px 24px rgba(24, 30, 36, 0.14);
+    --shadow-lg: 0 20px 52px rgba(14, 19, 24, 0.34);
 
-    .page-switch {
-      display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 9px;
-      background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.12); overflow-x: auto; scrollbar-width: none;
-    }
-    .page-switch::-webkit-scrollbar { display: none; }
-    .page-tab {
-      border: none; background: transparent; color: #CFC8BA; font-family: var(--font-sans);
-      font-size: 0.67rem; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-      cursor: pointer; white-space: nowrap;
-    }
-    .page-tab:hover { color: #FFF; background: rgba(255,255,255,0.08); }
-    .page-tab.active { background: linear-gradient(145deg, var(--amber-1), var(--amber-2)); color: #FFFBF4; }
+    --topbar-bg: #263139;
+    --topbar-text: #eef1f4;
+    --modal-bg: #182128;
+    --modal-surface: #202b34;
+    --modal-border: rgba(204, 142, 77, 0.32);
 
-    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .theme-btn {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.09);
-      color: #F4EFE6; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--amber-glow); }
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --rail-w: 72px;
+  }
 
-    .sidebar {
-      position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: var(--sidebar-w); z-index: 55;
-      background: var(--sidebar); border-right: 1px solid var(--line);
-      display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 6px;
-      transition: transform 0.22s ease, background-color 0.2s ease;
-    }
-    .brand-mark {
-      width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
-      border: 1.5px solid rgba(169,107,51,0.45); background: var(--bg-deep);
-      display: grid; place-items: center; margin-bottom: 8px; cursor: pointer; padding: 0;
-    }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .side-nav { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; flex: 1; overflow-y: auto; padding: 0 8px; }
-    .side-btn {
-      width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent;
-      background: transparent; color: var(--ink-soft); display: grid; place-items: center; cursor: pointer;
-    }
-    .side-btn svg { width: 18px; height: 18px; }
-    .side-btn:hover { background: var(--bg-deep); color: var(--espresso); }
-    .side-btn.active { background: rgba(217,155,86,0.2); color: var(--amber-1); border-color: var(--amber-1); }
-    .side-divider { width: 28px; height: 1px; background: var(--line); margin: 4px 0; }
-    .sidebar-scrim { display: none; position: fixed; inset: var(--topbar-h) 0 0 0; background: rgba(10,14,18,0.5); z-index: 50; }
-    .sidebar-scrim.open { display: block; }
+  [data-theme="dark"] {
+    --bg: #10151a;
+    --bg-elevated: #171e25;
+    --surface: #1b232b;
+    --surface-muted: #222d37;
+    --border: #2c3844;
+    --border-strong: #3d4d5c;
+    --text: #eef2f5;
+    --text-muted: #98a6b3;
+    --text-invert: #10151a;
 
-    .main { margin-top: var(--topbar-h); margin-left: var(--sidebar-w); padding: 22px 24px 48px; max-width: 1460px; }
-    .view-section { display: none; }
-    .view-section.active { display: block; }
+    --slate-card: #24303a;
+    --slate-card-dark: #19222a;
+    --slate-border: #334350;
+    --copper-1: #d99a54;
+    --copper-2: #a86832;
+    --copper-glow: rgba(217, 154, 84, 0.25);
 
-    .hero { text-align: center; padding: 4px 0 18px; }
-    .hero h1 {
-      margin: 0; font-size: clamp(1.6rem, 3.3vw, 2.5rem); font-weight: 800;
-      letter-spacing: -0.025em; color: var(--espresso); text-transform: uppercase; line-height: 1.06;
+    --cat-weapons-bg: rgba(184, 115, 51, 0.18);
+
+    --rail-bg: #141b21;
+    --rail-border: #27323d;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+    --topbar-bg: #0c1014;
+    --topbar-text: #dce3ea;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select { font-family: inherit; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+  /* App Shell */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* Left Icon Rail (Desktop & Tablet) */
+  .sidebar-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--rail-w);
+    background: var(--rail-bg);
+    border-right: 1px solid var(--rail-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    z-index: 60;
+    gap: 6px;
+  }
+
+  .brand-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--copper-1), var(--copper-2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+  .brand-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .brand-fallback {
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .rail-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    padding: 4px 0;
+  }
+
+  .rail-btn {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.12s;
+  }
+  .rail-btn svg { width: 21px; height: 21px; stroke-width: 1.9; }
+  .rail-btn:hover {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+  .rail-btn.active {
+    background: linear-gradient(145deg, rgba(204,142,77,0.18), rgba(155,94,46,0.1));
+    color: var(--copper-2);
+    border-color: rgba(204,142,77,0.45);
+  }
+  [data-theme="dark"] .rail-btn.active {
+    color: var(--copper-1);
+    background: rgba(217,154,84,0.16);
+  }
+  .rail-btn::after {
+    content: attr(data-label);
+    position: fixed;
+    left: calc(var(--rail-w) + 8px);
+    transform: translateY(0);
+    background: var(--topbar-bg);
+    color: var(--topbar-text);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s;
+    box-shadow: var(--shadow-sm);
+    z-index: 200;
+  }
+  .rail-btn:hover::after { opacity: 1; }
+
+  .rail-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rail-border);
+    width: 100%;
+  }
+
+  /* Main Area */
+  .main-area {
+    flex: 1;
+    margin-left: var(--rail-w);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Archival Top Window Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--topbar-bg);
+    color: var(--topbar-text);
+    height: 44px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: var(--topbar-text);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .window-dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 6px;
+  }
+  .window-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-r { background: #e06c5c; }
+  .dot-y { background: #e2b052; }
+  .dot-g { background: #5da66b; }
+  .top-bar-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.92;
+  }
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .repo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    color: var(--topbar-text);
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.15s;
+  }
+  .repo-pill:hover { background: rgba(255,255,255,0.18); }
+  .repo-pill svg { width: 14px; height: 14px; }
+  .theme-toggle-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.1);
+    color: var(--topbar-text);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 99px;
+    padding: 4px 10px;
+    height: 28px;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .theme-toggle-top svg { width: 13px; height: 13px; }
+
+  /* Mobile Page Tabs Strip */
+  .mobile-page-tabs {
+    display: none;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-page-tabs::-webkit-scrollbar { display: none; }
+  .m-tab {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .m-tab.active {
+    background: linear-gradient(135deg, var(--copper-1), var(--copper-2));
+    color: #fff;
+    border-color: transparent;
+  }
+  .m-tab svg { width: 14px; height: 14px; }
+
+  /* Page Content Wrapper */
+  .page-container {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 22px 24px 64px;
+  }
+
+  /* Hero Header */
+  .vault-hero {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .vault-title {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 3.2vw, 38px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .vault-title .accent { color: var(--copper-2); }
+  [data-theme="dark"] .vault-title .accent { color: var(--copper-1); }
+  .vault-subtitle {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Desktop Page Switcher Pills (subtle archival tabs under title) */
+  .page-nav-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .page-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .page-tab-btn svg { width: 15px; height: 15px; }
+  .page-tab-btn:hover {
+    border-color: var(--copper-1);
+    color: var(--text);
+  }
+  .page-tab-btn.active {
+    background: var(--slate-card);
+    color: #fff;
+    border-color: var(--slate-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .page-tab-btn .count-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(0,0,0,0.08);
+  }
+  .page-tab-btn.active .count-badge {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+  }
+  [data-theme="dark"] .page-tab-btn .count-badge {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Stat Cards Row (Matching Reference Mockups!) */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: linear-gradient(160deg, var(--slate-card), var(--slate-card-dark));
+    color: #f4f6f8;
+    border: 1px solid var(--slate-border);
+    border-radius: var(--radius-md);
+    padding: 13px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .stat-card.total-card {
+    background: linear-gradient(145deg, var(--copper-1), var(--copper-2));
+    border-color: rgba(255,255,255,0.28);
+    box-shadow: 0 6px 18px var(--copper-glow);
+  }
+  .stat-card.selected {
+    outline: 2px solid var(--copper-1);
+    outline-offset: 2px;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(22px, 2.3vw, 30px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .stat-label {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.88;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Colored Category Pill Bar (Matching Mockup!) */
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s, filter 0.12s;
+  }
+  .cat-pill svg { width: 14px; height: 14px; }
+  .cat-pill:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .cat-pill.solid-all { background: var(--bg-elevated); color: var(--text); border-color: var(--border-strong); }
+  .cat-pill.solid-all.active { background: var(--slate-card); color: #fff; border-color: var(--slate-border); }
+  .cat-pill.solid-copper { background: var(--cat-weapons-bg); color: var(--cat-weapons); border: 1.5px solid var(--cat-weapons); }
+  .cat-pill.solid-copper.active { background: var(--cat-weapons); color: #fff; }
+  .cat-pill.solid-green { background: var(--cat-nature); color: #fff; border-color: #2f4b34; }
+  .cat-pill.solid-slate { background: var(--cat-characters); color: #fff; border-color: #2c4352; }
+  .cat-pill.solid-crimson { background: var(--cat-enemies); color: #fff; border-color: #6d2c1f; }
+  .cat-pill.solid-ochre { background: var(--cat-props); color: #fff; border-color: #7c561d; }
+  .cat-pill.solid-blue { background: var(--cat-vehicles); color: #fff; border-color: #2d4c5e; }
+  .cat-pill.solid-charcoal { background: var(--cat-buildings); color: #fff; border-color: #344048; }
+  .cat-pill.active {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--copper-1);
+  }
+
+  /* Toolbar (Search + Sort + Chip filters) */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 36px 0 39px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    box-shadow: var(--shadow-sm);
+    outline: none;
+    transition: border-color 0.14s, box-shadow 0.14s;
+  }
+  .search-input:focus {
+    border-color: var(--copper-1);
+    box-shadow: 0 0 0 3px var(--copper-glow);
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .sort-select {
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+
+  /* Quick Chip Filters */
+  .quick-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .quick-chips-label { font-weight: 600; margin-right: 2px; }
+  .q-chip {
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .q-chip:hover { border-color: var(--copper-1); color: var(--text); }
+  .q-chip.active {
+    background: var(--copper-2);
+    border-color: var(--copper-2);
+    color: #fff;
+  }
+
+  /* Results Meta Bar */
+  .results-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .results-meta strong { color: var(--text); font-family: 'JetBrains Mono', monospace; }
+
+  /* Card Grid — 3D Visual Asset Cards (Matching Mockup!) */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .asset-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: linear-gradient(155deg, #2b3842, #1d262d);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    aspect-ratio: 4 / 3.3;
+  }
+  .asset-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--copper-1);
+  }
+  .asset-card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.32s ease;
+    background: #202b34;
+  }
+  .asset-card:hover .asset-card-img { transform: scale(1.04); }
+  .asset-card-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16,22,28,0.12) 0%, rgba(16,22,28,0.28) 52%, rgba(14,19,24,0.92) 100%);
+  }
+  .asset-card-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px 0;
+    gap: 6px;
+  }
+  .badge-pill {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(15, 22, 28, 0.72);
+    color: #f4f6f8;
+    border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(4px);
+  }
+  .badge-pill.copper {
+    background: rgba(184, 115, 51, 0.88);
+    border-color: rgba(255, 220, 175, 0.35);
+    color: #fff;
+  }
+  .badge-pill.green {
+    background: rgba(58, 90, 64, 0.9);
+    border-color: rgba(180, 225, 185, 0.3);
+  }
+  .asset-card-body {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding: 10px 12px 11px;
+    color: #f5f7f9;
+  }
+  .asset-cat-kicker {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #e4b074;
+    margin-bottom: 2px;
+  }
+  .asset-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .asset-meta-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: rgba(235, 240, 245, 0.8);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .inspect-mini-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Archival Text / Code Card Grid (Prompts, Skills, Audio, Environment, Toolkit, Repos) */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.14s, transform 0.14s;
+  }
+  .info-card:hover {
+    border-color: var(--copper-1);
+    transform: translateY(-2px);
+  }
+  .info-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--slate-card);
+    color: #fff;
+  }
+  .info-tag.copper { background: var(--copper-2); }
+  .info-tag.green { background: var(--cat-nature); }
+  .info-tag.crimson { background: var(--cat-enemies); }
+  .info-tag.ochre { background: var(--cat-props); }
+  .info-tag.blue { background: var(--cat-vehicles); }
+  .info-source {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .info-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .info-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .code-snippet {
+    background: #182128;
+    color: #dce6ef;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 9px 11px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 1px solid #2b3844;
+  }
+  .info-actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.12s;
+  }
+  .act-btn:hover { border-color: var(--copper-1); color: var(--copper-2); }
+  [data-theme="dark"] .act-btn:hover { color: var(--copper-1); }
+  .act-btn.primary {
+    background: linear-gradient(135deg, var(--copper-1), var(--copper-2));
+    color: #fff;
+    border-color: transparent;
+  }
+  .act-btn.primary:hover { filter: brightness(1.06); color: #fff; }
+  .act-btn svg { width: 13px; height: 13px; }
+
+  /* Pagination Load More */
+  .load-more-wrap {
+    margin-top: 26px;
+    text-align: center;
+  }
+  .load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: 10px;
+    border: 1px solid var(--slate-border);
+    background: linear-gradient(145deg, var(--slate-card), var(--slate-card-dark));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .load-more-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Loading / Empty States */
+  .state-box {
+    text-align: center;
+    padding: 52px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--border);
+    border-top-color: var(--copper-1);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* INSPECT 3D MODAL (Sleek Dark Wireframe Card Matching Reference Mockups!) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 17, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .inspect-modal {
+    width: 100%;
+    max-width: 780px;
+    background: var(--modal-bg);
+    color: #eef3f7;
+    border: 1px solid var(--modal-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+  }
+  .inspect-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .inspect-kicker {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #e6b274;
+  }
+  .inspect-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #eef3f7;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .inspect-close:hover { background: rgba(255,255,255,0.15); }
+  .inspect-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background:
+      radial-gradient(circle at 50% 75%, rgba(204,142,77,0.22), transparent 55%),
+      linear-gradient(rgba(160,195,220,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(160,195,220,0.06) 1px, transparent 1px),
+      #0e151b;
+    background-size: auto, 28px 28px, 28px 28px, auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .inspect-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+  .inspect-stage iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    position: relative;
+    z-index: 3;
+    background: #0e151b;
+  }
+  .stage-ring {
+    position: absolute;
+    bottom: 10%;
+    width: 56%;
+    height: 22%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(204,142,77,0.45);
+    box-shadow: 0 0 28px rgba(204,142,77,0.25);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .inspect-meta-bar {
+    padding: 12px 18px;
+    background: var(--modal-surface);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .inspect-title-block h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .inspect-title-block p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #9eb0c0;
+  }
+  .inspect-stats-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #d6e2ec;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    background: rgba(0,0,0,0.28);
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.09);
+  }
+  .inspect-actions {
+    padding: 13px 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: var(--modal-bg);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 42px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: #273440;
+    color: #f3f6f9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.14s, transform 0.12s;
+  }
+  .modal-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .modal-btn.white { background: #f4efe6; color: #1a2128; border-color: #f4efe6; }
+  .modal-btn.gold { background: linear-gradient(135deg, #d89b56, #a86631); color: #fff; border-color: rgba(255,220,170,0.3); }
+  .modal-btn svg { width: 15px; height: 15px; }
+
+  /* Mobile Drawer */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.52);
+    z-index: 250;
+    display: none;
+  }
+  .drawer-overlay.open { display: block; }
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 268px;
+    background: var(--bg-elevated);
+    border-right: 1px solid var(--border);
+    padding: 16px;
+    z-index: 260;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer-brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .drawer-brand strong { font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+  .drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .drawer-item svg { width: 18px; height: 18px; color: var(--text-muted); }
+  .drawer-item.active {
+    background: linear-gradient(135deg, rgba(204,142,77,0.2), rgba(155,94,46,0.1));
+    color: var(--copper-2);
+    border-color: rgba(204,142,77,0.45);
+  }
+  [data-theme="dark"] .drawer-item.active { color: var(--copper-1); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1a232b;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(204,142,77,0.5);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    z-index: 400;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1120px) {
+    .asset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    :root { --rail-w: 62px; }
+    .page-container { padding: 18px 16px 56px; }
+    .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats-row { grid-template-columns: repeat(4, minmax(105px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
+    .repo-pill .repo-text { display: none; }
+  }
+  @media (max-width: 640px) {
+    .sidebar-rail { display: none; }
+    .main-area { margin-left: 0; }
+    .mobile-menu-btn { display: inline-flex; }
+    .window-dots { display: none; }
+    .page-nav-strip { display: none; }
+    .mobile-page-tabs { display: flex; }
+    .page-container { padding: 14px 12px 52px; }
+    .vault-title { font-size: 23px; }
+    .vault-subtitle { font-size: 10.5px; letter-spacing: 0.06em; }
+    .stats-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
-    .hero-sub {
-      margin-top: 8px; font-family: var(--font-mono); font-size: clamp(0.65rem, 1.15vw, 0.76rem);
-      font-weight: 500; letter-spacing: 0.08em; color: var(--ink-soft); text-transform: uppercase;
-      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+    .stats-row::-webkit-scrollbar { display: none; }
+    .stat-card { flex: 0 0 96px; padding: 10px 8px; }
+    .stat-num { font-size: 20px; }
+    .category-pills {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
-    .hero-dot { color: var(--amber-1); font-weight: 700; }
-
-    .stat-ribbon { display: grid; grid-template-columns: 1.3fr repeat(7, 1fr); gap: 9px; margin: 12px 0 16px; }
-    .stat-ribbon.seven { grid-template-columns: 1.25fr repeat(6, 1fr); }
-    .stat-ribbon.four { grid-template-columns: repeat(4, 1fr); max-width: 880px; margin: 10px auto 16px; }
-    .stat-card {
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 11px 8px;
-      background: linear-gradient(155deg, var(--slate-1) 0%, var(--slate-2) 100%);
-      color: #F7F3EC; text-align: center; cursor: pointer;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.18);
-      transition: transform 0.14s, filter 0.14s;
-    }
-    .stat-card:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .stat-card.total-card { background: linear-gradient(145deg, #DCA05C 0%, #B37237 100%); border-color: rgba(255,232,198,0.65); }
-    .stat-card.anime-card { background: linear-gradient(145deg, #984130 0%, #6F2B1F 100%); border-color: rgba(240,170,155,0.45); }
-    .stat-card.active-ring { outline: 2.5px solid var(--amber-glow); outline-offset: 2px; }
-    .stat-num { font-size: clamp(1.18rem, 2vw, 1.75rem); font-weight: 800; line-height: 1.05; }
-    .stat-lbl { margin-top: 3px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.92; }
-
-    .cat-pills-row { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
-    .cat-pill {
-      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
-      border-radius: 9px; border: 1.5px solid transparent; font-family: var(--font-sans);
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      color: #FFFBF5; cursor: pointer;
-    }
-    .cat-pill.active { outline: 2px solid var(--amber-glow); outline-offset: 2px; }
-    .pill-all { background: linear-gradient(180deg, #FBF7EE, #EFE5D3); color: #3C2617; border-color: #D7C2A4; }
-    .pill-c1 { background: linear-gradient(180deg, #C78742, #9A6128); }
-    .pill-c2 { background: linear-gradient(180deg, #4B7A50, #335537); }
-    .pill-c3 { background: linear-gradient(180deg, #4A6678, #334856); }
-    .pill-c4 { background: linear-gradient(180deg, #984130, #6F2B1F); }
-    .pill-c5 { background: linear-gradient(180deg, #A97F2E, #7D5C1E); }
-    .pill-c6 { background: linear-gradient(180deg, #4E6D82, #364E5E); }
-    .pill-c7 { background: linear-gradient(180deg, #636F75, #454E52); }
-
-    .toolbar {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px 14px; margin-bottom: 16px;
-    }
-    .search-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-    .search-wrap { position: relative; flex: 1 1 240px; min-width: 190px; }
-    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink-muted); pointer-events: none; }
-    .search-input {
-      width: 100%; padding: 9px 32px 9px 36px; border-radius: 9px; border: 1px solid var(--line);
-      background: var(--surface-card); color: var(--ink); font-family: var(--font-sans); font-size: 0.84rem; outline: none;
-    }
-    .search-input:focus { border-color: var(--amber-1); }
-    .sort-select {
-      padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
-      background: var(--surface-card); color: var(--ink); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
-    }
-    .action-btn {
-      padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line);
-      background: var(--bg-deep); color: var(--espresso); font-family: var(--font-mono);
-      font-size: 0.7rem; font-weight: 600; cursor: pointer;
-    }
-    .action-btn.primary { background: linear-gradient(145deg, var(--amber-1), var(--amber-2)); border-color: transparent; color: #FFFBF5; }
-
-    .chips-row { margin-top: 9px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .qchip {
-      padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid var(--line);
-      background: var(--surface-card); color: var(--ink-soft); font-size: 0.7rem; font-weight: 600; cursor: pointer;
-    }
-    .qchip.active { background: var(--amber-2); color: #FFFBF4; border-color: var(--amber-2); }
-
-    .status-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; font-family: var(--font-mono); font-size: 0.71rem; color: var(--ink-soft); }
-    .sync-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: var(--radius-pill); background: rgba(54,107,72,0.16); color: #3D8B5B; border: 1px solid rgba(54,107,72,0.45); font-weight: 600; font-size: 0.65rem; }
-    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-    .wide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
-
-    .asset-card {
-      border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
-      border: 1.5px solid rgba(255,255,255,0.13); box-shadow: 0 7px 18px rgba(0,0,0,0.18);
-      background: linear-gradient(160deg, #3A4952 0%, #20292F 100%); color: #F7F3EB;
-      transition: transform 0.16s, border-color 0.16s;
-    }
-    .asset-card:hover { transform: translateY(-4px); border-color: var(--amber-glow); }
-    .asset-card.cat-weapons { background: linear-gradient(160deg, #6A4426 0%, #2D1B0F 100%); }
-    .asset-card.cat-nature, .asset-card.cat-environments { background: linear-gradient(160deg, #335B3A 0%, #192D1D 100%); }
-    .asset-card.cat-characters { background: linear-gradient(160deg, #354E5E 0%, #1B2831 100%); }
-    .asset-card.cat-enemies-monsters, .asset-card.cat-creatures { background: linear-gradient(160deg, #612E24 0%, #2B130F 100%); }
-    .asset-card.cat-small-props, .asset-card.cat-props { background: linear-gradient(160deg, #5F4720 0%, #2A1F0E 100%); }
-    .asset-card.cat-vehicles, .asset-card.cat-mecha-vehicles { background: linear-gradient(160deg, #31485A 0%, #19252F 100%); }
-    .asset-card.cat-buildings { background: linear-gradient(160deg, #485054 0%, #222729 100%); }
-    .card-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: rgba(0,0,0,0.25); }
-    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-thumb::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(to top, rgba(16,18,20,0.85), transparent); pointer-events: none; }
-    .card-badges { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 2; display: flex; justify-content: space-between; pointer-events: none; }
-    .cbadge { padding: 3px 6px; border-radius: 5px; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.24); background: rgba(20,26,30,0.82); color: #F4EFE6; }
-    .cbadge.glb { background: rgba(199,135,66,0.94); border-color: #F5CFA0; }
-    .cbadge.pbr { background: rgba(54,107,72,0.9); border-color: #9DD1AE; }
-    .cbadge.anime { background: rgba(152,65,48,0.92); border-color: #F0B4A8; }
-    .card-footer { padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-cat-kicker { font-family: var(--font-mono); font-size: 0.59rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #E5BA82; }
-    .card-name { margin: 0; font-size: 0.88rem; font-weight: 700; line-height: 1.28; color: #FFF; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
-    .card-meta-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.12); }
-    .card-faces { font-family: var(--font-mono); font-size: 0.64rem; color: rgba(244,239,230,0.82); }
-    .inspect-chip { padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); color: #FFF; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; }
-
-    .dark-card {
-      background: linear-gradient(165deg, #27323A 0%, #1C252C 100%);
-      border: 1.5px solid #41515C; border-radius: var(--radius-lg);
-      padding: 15px; color: #F3EDE2; display: flex; flex-direction: column; gap: 8px;
-    }
-    .dc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .dc-kicker { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 600; color: var(--amber-glow); text-transform: uppercase; }
-    .dc-badge { padding: 2px 7px; border-radius: 5px; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #DFD8CA; }
-    .dc-badge.verified { border-color: #E5A960; color: #F8D9A8; background: rgba(217,155,86,0.24); }
-    .dc-title { margin: 0; font-size: 0.96rem; font-weight: 800; color: #FFF; word-break: break-word; }
-    .dc-desc { margin: 0; font-size: 0.78rem; line-height: 1.44; color: #CFC8BC; }
-    .prompt-box { background: #141B20; border: 1px solid #384650; border-radius: 8px; padding: 9px 11px; font-family: var(--font-mono); font-size: 0.69rem; line-height: 1.42; color: #EED4AD; margin-top: auto; }
-    .dc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
-    .dc-meta { font-family: var(--font-mono); font-size: 0.61rem; color: #9DA6AC; text-transform: uppercase; }
-    .dc-btn { padding: 6px 11px; border-radius: 7px; border: 1px solid #E5B67A; background: linear-gradient(145deg, var(--amber-1), var(--amber-2)); color: #FFFBF5; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
-
-    .repo-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .repo-top { display: flex; align-items: center; justify-content: space-between; }
-    .repo-cat-tag { padding: 3px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.59rem; font-weight: 600; text-transform: uppercase; background: var(--topbar); color: #F4EFE6; }
-    .repo-lang { font-family: var(--font-mono); font-size: 0.64rem; color: var(--amber-1); font-weight: 600; }
-    .repo-name { margin: 0; font-size: 0.94rem; font-weight: 800; color: var(--espresso); word-break: break-word; }
-    .repo-desc { margin: 0; font-size: 0.78rem; line-height: 1.44; color: var(--ink-soft); flex: 1; }
-    .repo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
-    .rbtn { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; border-radius: 7px; font-size: 0.71rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid var(--line); background: var(--bg-deep); color: var(--ink); }
-    .rbtn.open { background: linear-gradient(145deg, var(--slate-1), var(--slate-2)); border-color: transparent; color: #FFF; }
-
-    .load-more-wrap { display: flex; justify-content: center; padding: 22px 0 8px; }
-    .btn-load { padding: 11px 22px; border-radius: 10px; border: 1.5px solid var(--amber-glow); background: linear-gradient(145deg, var(--amber-1), var(--amber-2)); color: #FFFBF5; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .state-box { grid-column: 1 / -1; background: var(--surface); border: 1.5px dashed var(--line); border-radius: 14px; padding: 40px 18px; text-align: center; color: var(--ink-soft); }
-
-    .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(12,16,20,0.7); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-panel { width: 100%; max-width: 820px; max-height: 92vh; border-radius: 16px; border: 1.5px solid var(--panel-border); background: linear-gradient(170deg, var(--panel-dark) 0%, var(--panel-dark-2) 100%); color: #F4EFE6; overflow: hidden; display: flex; flex-direction: column; }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); }
-    .modal-label { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 600; color: var(--amber-glow); text-transform: uppercase; letter-spacing: 0.08em; }
-    .modal-title { margin: 2px 0 0; font-size: 1.02rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .modal-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #FFF; font-size: 1.1rem; cursor: pointer; }
-    .modal-stage { position: relative; height: 320px; background: radial-gradient(ellipse at 50% 82%, rgba(217,155,86,0.24) 0%, transparent 60%), radial-gradient(circle at 50% 45%, #2D3D47 0%, #151C22 100%); display: grid; place-items: center; overflow: hidden; }
-    .modal-stage img, .modal-stage iframe, .modal-stage model-viewer { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; }
-    .stage-embed-btn { position: absolute; bottom: 14px; right: 14px; padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255,232,198,0.55); background: linear-gradient(145deg, var(--amber-1), var(--amber-2)); color: #FFFBF5; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .modal-spec-strip { padding: 10px 16px; background: rgba(0,0,0,0.28); font-family: var(--font-mono); font-size: 0.69rem; color: #DFD8CA; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 14px; }
-    .modal-actions-row { padding: 12px 16px 14px; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 9px; }
-    .mbtn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.94); color: #1F262B; font-size: 0.74rem; font-weight: 700; text-decoration: none; cursor: pointer; text-transform: uppercase; }
-    .mbtn.ghost { background: rgba(255,255,255,0.1); color: #F4EFE6; }
-    .mbtn.gold { background: linear-gradient(145deg, var(--amber-1), var(--amber-2)); border-color: #F3CB95; color: #FFFBF4; }
-    .modal-submeta { padding: 0 16px 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 0.64rem; color: rgba(244,239,230,0.65); }
-
-    footer { margin-left: var(--sidebar-w); padding: 16px 24px 26px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    footer a { color: var(--amber-1); font-weight: 600; text-decoration: none; }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px); z-index: 200; padding: 10px 18px; border-radius: 10px; background: var(--topbar); color: #F7F2E8; border: 1px solid var(--amber-glow); font-family: var(--font-mono); font-size: 0.74rem; opacity: 0; pointer-events: none; transition: all 0.2s; }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 1120px) {
-      .stat-ribbon, .stat-ribbon.seven { grid-template-columns: repeat(4, 1fr); }
-      .topbar-title { display: none; }
-    }
-    @media (max-width: 760px) {
-      :root { --sidebar-w: 0px; }
-      .window-dots { display: none; }
-      .menu-btn { display: inline-flex; }
-      .sidebar { width: 66px; transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main, footer { margin-left: 0; padding-left: 12px; padding-right: 12px; }
-      .stat-ribbon, .stat-ribbon.seven, .stat-ribbon.four { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
-      .stat-card { flex: 0 0 92px; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .wide-grid { grid-template-columns: 1fr; }
-      .page-tab { font-size: 0.61rem; padding: 5px 6px; }
-      .modal-backdrop { padding: 0; align-items: flex-end; }
-      .modal-panel { border-radius: 18px 18px 0 0; max-height: 90vh; }
-      .modal-stage { height: 240px; }
-      .modal-actions-row { grid-template-columns: 1fr 1fr; }
-      .modal-actions-row .mbtn.gold { grid-column: 1 / -1; }
-    }
-  </style>
+    .category-pills::-webkit-scrollbar { display: none; }
+    .cat-pill { flex-shrink: 0; padding: 6px 11px; font-size: 11px; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .inspect-actions { grid-template-columns: 1fr; }
+    .inspect-meta-bar { flex-direction: column; align-items: flex-start; }
+  }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <div class="window-dots" aria-hidden="true"><span class="wdot r"></span><span class="wdot y"></span><span class="wdot g"></span></div>
-      <div class="topbar-title">AURA VAULT v4</div>
+<div class="app-shell">
+
+  <!-- Slim Left Icon Rail (Desktop & Tablet) -->
+  <aside class="sidebar-rail" aria-label="Primary Navigation">
+    <div class="brand-emblem" onclick="navigate('models')" title="Aura 3D Asset Vault">
+      <img src="aura-emblem.png" alt="Aura" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span class="brand-fallback" style="display:none;">A</span>
     </div>
-
-    <nav class="page-switch" aria-label="Primary pages">
-      <button type="button" class="page-tab active" data-view="realistic">Realistic</button>
-      <button type="button" class="page-tab" data-view="anime">Anime 2D/3D</button>
-      <button type="button" class="page-tab" data-view="prompts">Prompts</button>
-      <button type="button" class="page-tab" data-view="skills">Skills</button>
-      <button type="button" class="page-tab" data-view="toolkit">Toolkit</button>
-      <button type="button" class="page-tab" data-view="repos">Repos</button>
-    </nav>
-
-    <div class="topbar-right">
-      <button type="button" class="theme-btn" id="themeToggle">Dark</button>
+    <nav class="rail-nav" id="railNav"></nav>
+    <div class="rail-bottom">
+      <button class="rail-btn" data-label="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="rail-btn" data-label="GitHub Repo" href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      </a>
     </div>
-  </header>
-
-  <div class="sidebar-scrim" id="sidebarScrim"></div>
-
-  <aside class="sidebar" id="sidebar">
-    <button type="button" class="brand-mark" id="brandHomeBtn" title="Aura Asset Vault">
-      <img src="./aura-emblem.png" alt="Aura" onerror="this.style.display='none';this.parentElement.textContent='A';" />
-    </button>
-    <nav class="side-nav" id="sideNav">
-      <button type="button" class="side-btn active" data-view="realistic" title="Realistic PBR Vault">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.27 8.96L12 14l8.73-5.04"/><line x1="12" y1="22" x2="12" y2="14"/></svg>
-      </button>
-      <button type="button" class="side-btn" data-view="anime" title="Anime 2D/3D Vault">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      </button>
-      <div class="side-divider"></div>
-      <button type="button" class="side-btn" data-view="prompts" title="1200+ Game Prompts">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
-      </button>
-      <button type="button" class="side-btn" data-view="skills" title="1200+ Agent Skills">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-      </button>
-      <button type="button" class="side-btn" data-view="toolkit" title="1200+ Game Toolkit & Fixes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      </button>
-      <button type="button" class="side-btn" data-view="repos" title="Verified GitHub Repos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      </button>
-    </nav>
   </aside>
 
-  <main class="main">
-    <!-- REALISTIC PBR -->
-    <section id="view-realistic" class="view-section active">
-      <div class="hero">
-        <h1>Aura 3D Asset Vault</h1>
-        <div class="hero-sub"><span id="realHero">1,208 PBR ASSETS</span><span class="hero-dot">/</span><span>CC-BY VERIFIED</span><span class="hero-dot">/</span><span>DIRECT .GLB + SKETCHFAB</span></div>
+  <!-- Main Workspace -->
+  <div class="main-area">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="mobile-menu-btn" onclick="openDrawer()" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        </div>
+        <span class="top-bar-title" id="topBarTitle">Aura 3D Asset Vault — 3D Asset Repository</span>
       </div>
-      <section class="stat-ribbon" id="realStats"></section>
-      <nav class="cat-pills-row" id="realPills"></nav>
-      <section class="toolbar">
-        <div class="search-row">
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="realSearch" class="search-input" placeholder="Search 1,208 realistic PBR models..." />
-          </div>
-          <select id="realSort" class="sort-select">
-            <option value="featured">Archive Order</option>
-            <option value="faces-desc">Highest Detail</option>
-            <option value="faces-asc">Low Poly / Game-Ready</option>
-            <option value="name-asc">Name (A-Z)</option>
-          </select>
-          <button type="button" class="action-btn" id="copyRealJson">Copy JSON URL</button>
-        </div>
-        <div class="chips-row">
-          <button type="button" class="qchip active" data-rq="all">All</button>
-          <button type="button" class="qchip" data-rq="glb">Direct .GLB</button>
-          <button type="button" class="qchip" data-rq="animated">Animated</button>
-        </div>
+      <div class="top-bar-right">
+        <button class="theme-toggle-top" onclick="toggleTheme()" id="themeToggleTop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a class="repo-pill" href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+          <span class="repo-text">thanoxxinfnity/aura-3d-assets</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Mobile Horizontal Page Tabs -->
+    <div class="mobile-page-tabs" id="mobilePageTabs"></div>
+
+    <main class="page-container">
+      <!-- Dedicated Page Title Header -->
+      <section class="vault-hero">
+        <h1 class="vault-title" id="pageTitle">AURA <span class="accent">3D ASSET</span> VAULT</h1>
+        <p class="vault-subtitle" id="pageSubtitle">CC-BY VERIFIED &bull; DIRECT .GLB &bull; LAZY-LOADED ARCHIVE</p>
       </section>
-      <div class="status-bar"><span id="realMeta">Loading realistic catalog...</span><span class="sync-badge"><span class="sync-dot"></span><span>Lazy GitHub Raw Sync</span></span></div>
-      <section class="grid" id="realGrid"><div class="state-box">Loading 1,208 realistic PBR models...</div></section>
-      <div class="load-more-wrap" id="realMoreWrap" style="display:none;"><button type="button" class="btn-load" id="realMoreBtn">Load More Models</button></div>
-    </section>
 
-    <!-- ANIME 2D/3D -->
-    <section id="view-anime" class="view-section">
-      <div class="hero">
-        <h1>Anime &amp; 2D-Style 3D Vault</h1>
-        <div class="hero-sub"><span id="animeHero">1,202 ANIME MODELS</span><span class="hero-dot">/</span><span>CEL-SHADED &amp; STYLIZED</span><span class="hero-dot">/</span><span>CC-BY SAFE</span></div>
-      </div>
-      <section class="stat-ribbon seven" id="animeStats"></section>
-      <nav class="cat-pills-row" id="animePills"></nav>
+      <!-- Desktop Dedicated Page Switcher -->
+      <div class="page-nav-strip" id="pageNavStrip"></div>
+
+      <!-- Top Stat Cards Row -->
+      <section class="stats-row" id="statsRow"></section>
+
+      <!-- Colored Category Pills -->
+      <section class="category-pills" id="categoryPills"></section>
+
+      <!-- Search + Sort Toolbar -->
       <section class="toolbar">
-        <div class="search-row">
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="animeSearch" class="search-input" placeholder="Search anime characters, katanas, shrines, mecha..." />
-          </div>
-          <select id="animeSort" class="sort-select">
-            <option value="featured">Archive Order</option>
-            <option value="faces-desc">Highest Detail</option>
-            <option value="faces-asc">Low Poly / Game-Ready</option>
-            <option value="name-asc">Name (A-Z)</option>
-          </select>
-          <button type="button" class="action-btn" id="copyAnimeJson">Copy JSON URL</button>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search assets, categories, authors, tags..." />
+          <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Clear search">&times;</button>
         </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort results">
+          <option value="default">Sort: Featured</option>
+          <option value="name">Sort: A to Z</option>
+          <option value="faces-asc">Faces: Low to High</option>
+          <option value="faces-desc">Faces: High to Low</option>
+        </select>
       </section>
-      <div class="status-bar"><span id="animeMeta">Open tab to sync anime catalog...</span><span class="sync-badge"><span class="sync-dot"></span><span>Separate anime-catalog.json</span></span></div>
-      <section class="grid" id="animeGrid"><div class="state-box">Loading 1,202 anime &amp; stylized models...</div></section>
-      <div class="load-more-wrap" id="animeMoreWrap" style="display:none;"><button type="button" class="btn-load" id="animeMoreBtn">Load More Anime Models</button></div>
-    </section>
 
-    <!-- PROMPTS -->
-    <section id="view-prompts" class="view-section">
-      <div class="hero">
-        <h1>Game Improvement Prompts</h1>
-        <div class="hero-sub"><span id="promptHero">1,220+ PROMPTS</span><span class="hero-dot">/</span><span>26 VIDEO CORE + PACK VARIATIONS</span><span class="hero-dot">/</span><span>ZERO EMOJIS</span></div>
-      </div>
-      <nav class="cat-pills-row" id="promptPills"></nav>
-      <section class="toolbar">
-        <div class="search-row">
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="promptSearch" class="search-input" placeholder="Search HDRI, PBR, Fresnel, Coyote Time, LOD..." />
-          </div>
-          <button type="button" class="action-btn primary" id="copyPromptsBtn">Copy Visible Prompts</button>
-        </div>
+      <!-- Quick Chip Filters -->
+      <div class="quick-chips" id="quickChips"></div>
+
+      <!-- Result Count Meta -->
+      <div class="results-meta" id="resultsMeta"></div>
+
+      <!-- Dynamic Content Grid -->
+      <section id="contentArea">
+        <div class="state-box"><div class="spinner"></div>Loading archive...</div>
       </section>
-      <div class="status-bar"><span id="promptMeta">Loading prompts...</span><span class="sync-badge"><span class="sync-dot"></span><span>prompts.json</span></span></div>
-      <section class="wide-grid" id="promptGrid"><div class="state-box">Loading prompts...</div></section>
-      <div class="load-more-wrap" id="promptMoreWrap" style="display:none;"><button type="button" class="btn-load" id="promptMoreBtn">Load More Prompts</button></div>
-    </section>
 
-    <!-- AGENT SKILLS -->
-    <section id="view-skills" class="view-section">
-      <div class="hero">
-        <h1>Agent Skills Library</h1>
-        <div class="hero-sub"><span id="skillHero">1,200+ SKILLS</span><span class="hero-dot">/</span><span>82 REPO VERIFIED + MATRIX</span><span class="hero-dot">/</span><span>ALL ENGINES</span></div>
+      <!-- Pagination -->
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()">Load More</button>
       </div>
-      <nav class="cat-pills-row" id="skillPills"></nav>
-      <section class="toolbar">
-        <div class="search-row">
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="skillSearch" class="search-input" placeholder="Search godot, unity, unreal, threejs, blender, mobile..." />
-          </div>
-          <button type="button" class="action-btn" id="copyInstallBtn">Copy npx Install Cmd</button>
-        </div>
-      </section>
-      <div class="status-bar"><span id="skillMeta">Loading skills...</span><span class="sync-badge"><span class="sync-dot"></span><span>skills.json</span></span></div>
-      <section class="wide-grid" id="skillGrid"><div class="state-box">Loading skills...</div></section>
-      <div class="load-more-wrap" id="skillMoreWrap" style="display:none;"><button type="button" class="btn-load" id="skillMoreBtn">Load More Skills</button></div>
-    </section>
+    </main>
+  </div>
+</div>
 
-    <!-- TOOLKIT (1200+ ITEMS ACROSS 8 CATEGORIES) -->
-    <section id="view-toolkit" class="view-section">
-      <div class="hero">
-        <h1>Game Dev Toolkit &amp; Fixes</h1>
-        <div class="hero-sub"><span id="toolkitHero">1,280+ ITEMS</span><span class="hero-dot">/</span><span>ANIM / 50K+ SFX LINKS / SKY / VFX / PARTS / UI / LEVEL / GODOT FIXES</span></div>
+<!-- Mobile Navigation Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-brand">
+    <img src="aura-emblem.png" alt="Aura" onerror="this.style.display='none';" />
+    <strong>Aura 3D Asset Vault</strong>
+  </div>
+  <div id="drawerNavList" style="display:flex;flex-direction:column;gap:5px;flex:1;overflow-y:auto;"></div>
+  <button class="drawer-item" onclick="toggleTheme(); closeDrawer();">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+    <span>Switch Light / Dark Mode</span>
+  </button>
+</div>
+
+<!-- INSPECT 3D MODEL MODAL -->
+<div class="modal-backdrop" id="inspectBackdrop" onclick="if(event.target===this) closeInspect();">
+  <div class="inspect-modal" role="dialog" aria-modal="true" aria-labelledby="inspectTitle">
+    <div class="inspect-header">
+      <span class="inspect-kicker">Inspect Model</span>
+      <button class="inspect-close" onclick="closeInspect()" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="inspect-stage" id="inspectStage">
+      <div class="stage-ring"></div>
+      <img id="inspectImg" src="" alt="" />
+    </div>
+    <div class="inspect-meta-bar">
+      <div class="inspect-title-block">
+        <h3 id="inspectTitle">Model Name</h3>
+        <p id="inspectAuthor">Author &bull; CC Attribution</p>
       </div>
-      <nav class="cat-pills-row" id="toolkitPills"></nav>
-      <section class="toolbar">
-        <div class="search-row">
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="toolkitSearch" class="search-input" placeholder="Search walk, gaadi, goli, rain, fire, inventory, UI, road, Godot error..." />
-          </div>
-          <button type="button" class="action-btn" id="copyToolkitJson">Copy JSON URL</button>
-        </div>
-      </section>
-      <div class="status-bar"><span id="toolkitMeta">Loading toolkit...</span><span class="sync-badge"><span class="sync-dot"></span><span>toolkit.json</span></span></div>
-      <section class="wide-grid" id="toolkitGrid"><div class="state-box">Loading 1,280+ game toolkit items &amp; Godot fixes...</div></section>
-      <div class="load-more-wrap" id="toolkitMoreWrap" style="display:none;"><button type="button" class="btn-load" id="toolkitMoreBtn">Load More Toolkit Items</button></div>
-    </section>
-
-    <!-- REPOS -->
-    <section id="view-repos" class="view-section">
-      <div class="hero">
-        <h1>Game-Dev Repos</h1>
-        <div class="hero-sub"><span>30 VERIFIED REPOS</span><span class="hero-dot">/</span><span>ENGINES / FRAMEWORKS / PHYSICS / AI MCP</span></div>
-      </div>
-      <nav class="cat-pills-row" id="repoPills"></nav>
-      <section class="toolbar">
-        <div class="search-row">
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="repoSearch" class="search-input" placeholder="Search Godot, Three.js, Jolt, Infinigen, MCP..." />
-          </div>
-          <button type="button" class="action-btn" id="copyReposBtn">Copy URLs</button>
-        </div>
-      </section>
-      <div class="status-bar"><span id="repoMeta">Showing verified repositories</span><span class="sync-badge"><span class="sync-dot"></span><span>GitHub Links</span></span></div>
-      <section class="wide-grid" id="repoGrid"></section>
-    </section>
-  </main>
-
-  <footer>
-    <span>AURA VAULT v4.2 / 1200+ All Tabs + Light/Dark / Lazy JSON Architecture</span>
-    <span><a href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener">thanoxxinfnity/aura-3d-assets</a></span>
-  </footer>
-
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <div class="modal-label" id="modalLabel">INSPECT MODEL</div>
-          <h2 class="modal-title" id="modalTitle">-</h2>
-        </div>
-        <button type="button" class="modal-close" id="modalClose">x</button>
-      </div>
-      <div class="modal-stage" id="modalStage"></div>
-      <div class="modal-spec-strip" id="modalSpecStrip"></div>
-      <div class="modal-actions-row" id="modalActions"></div>
-      <div class="modal-submeta" id="modalSubmeta"></div>
+      <div class="inspect-stats-line" id="inspectStats">FACES: 0 | PBR</div>
+    </div>
+    <div class="inspect-actions">
+      <button class="modal-btn white" id="inspectLiveBtn" onclick="toggleLive3D()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="inspectLiveLabel">Inspect 3D</span>
+      </button>
+      <button class="modal-btn" onclick="copyInspectLink()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span>Copy Link</span>
+      </button>
+      <a class="modal-btn gold" id="inspectDownloadBtn" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>Download</span>
+      </a>
     </div>
   </div>
-  <div class="toast" id="toast"></div>
+</div>
 
-  <script>
-    (() => {
-      const RAW_BASE = 'https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/';
-      const PAGE_SIZE = 48;
-      const REPOS = [{"name": "gamedev-skills/awesome-gamedev-agent-skills", "cat": "ai", "lang": "Skills / Agents", "desc": "82 game-dev skills with router covering Godot, Unity, Unreal, Bevy, Phaser, Three.js, and Roblox.", "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"}, {"name": "godotengine/godot", "cat": "engines", "lang": "C++ / GDScript", "desc": "Leading open-source 2D & 3D game engine with visual editor, Vulkan rendering, and zero royalties.", "url": "https://github.com/godotengine/godot"}, {"name": "bevyengine/bevy", "cat": "engines", "lang": "Rust", "desc": "Data-driven Rust game engine with ergonomic ECS, modular render graph, and WebGPU support.", "url": "https://github.com/bevyengine/bevy"}, {"name": "o3de/o3de", "cat": "engines", "lang": "C++ / Python", "desc": "Open 3D Engine (Linux Foundation) with Atom PBR renderer and modular Gems architecture.", "url": "https://github.com/o3de/o3de"}, {"name": "stride3d/stride", "cat": "engines", "lang": "C# / .NET", "desc": "Full open-source 2D/3D C# game engine with visual scene editor and modern PBR pipeline.", "url": "https://github.com/stride3d/stride"}, {"name": "turanszkij/WickedEngine", "cat": "engines", "lang": "C++", "desc": "Modern C++ engine with DX12/Vulkan, hardware ray tracing, path tracing, and atmospheric scattering.", "url": "https://github.com/turanszkij/WickedEngine"}, {"name": "cocos/cocos-engine", "cat": "engines", "lang": "TS / C++", "desc": "Mobile and web mini-game optimized 2D/3D engine runtime behind Cocos Creator.", "url": "https://github.com/cocos/cocos-engine"}, {"name": "GaijinEntertainment/DagorEngine", "cat": "engines", "lang": "C++", "desc": "Production-grade AAA open-sourced game engine from Gaijin Entertainment.", "url": "https://github.com/GaijinEntertainment/DagorEngine"}, {"name": "panda3d/panda3d", "cat": "engines", "lang": "C++ / Python", "desc": "Mature open-source 3D rendering and game engine for Python and C++.", "url": "https://github.com/panda3d/panda3d"}, {"name": "crownengine/crown", "cat": "engines", "lang": "C++ / Lua", "desc": "Minimalist data-driven cross-platform game engine built for fast iteration.", "url": "https://github.com/crownengine/crown"}, {"name": "raysan5/raylib", "cat": "frameworks", "lang": "C / C++", "desc": "Clean, zero-bloat 2D/3D game library with 50+ language bindings for fast prototyping.", "url": "https://github.com/raysan5/raylib"}, {"name": "mrdoob/three.js", "cat": "frameworks", "lang": "JavaScript", "desc": "Most popular browser 3D library supporting WebGL2 and WebGPU rendering.", "url": "https://github.com/mrdoob/three.js/"}, {"name": "playcanvas/engine", "cat": "frameworks", "lang": "TS / JS", "desc": "Lightweight 3D WebGL/WebGPU engine with glTF 2.0, PBR, spatial audio, and physics.", "url": "https://github.com/playcanvas/engine"}, {"name": "phaserjs/phaser", "cat": "frameworks", "lang": "JS / TS", "desc": "Fast HTML5 game framework for desktop and mobile browsers with built-in AI skills.", "url": "https://github.com/phaserjs/phaser"}, {"name": "libgdx/libgdx", "cat": "frameworks", "lang": "Java / Kotlin", "desc": "Cross-platform JVM framework powering indie hits like Slay the Spire and Mindustry.", "url": "https://github.com/libgdx/libgdx"}, {"name": "not-fl3/macroquad", "cat": "frameworks", "lang": "Rust", "desc": "Simple cross-platform 2D/3D Rust library with instant compile times and WASM export.", "url": "https://github.com/not-fl3/macroquad"}, {"name": "kitao/pyxel", "cat": "frameworks", "lang": "Rust / Python", "desc": "Retro game engine for Python with built-in sprite, tilemap, and sound editors.", "url": "https://github.com/kitao/pyxel"}, {"name": "google/filament", "cat": "rendering", "lang": "C++ / Android", "desc": "Google real-time PBR rendering engine optimized for Android, iOS, WebGPU, and desktop.", "url": "https://github.com/google/filament"}, {"name": "bkaradzic/bgfx", "cat": "rendering", "lang": "C++", "desc": "Graphics API agnostic rendering library supporting Vulkan, Metal, D3D11/12, and OpenGL.", "url": "https://github.com/bkaradzic/bgfx"}, {"name": "dariomanesku/cmftStudio", "cat": "rendering", "lang": "C++", "desc": "Cross-platform cubemap and HDRI environment filtering tool for PBR lighting.", "url": "https://github.com/dariomanesku/cmftStudio"}, {"name": "jrouwe/JoltPhysics", "cat": "physics", "lang": "C++", "desc": "Multi-core friendly deterministic rigid-body and soft-body physics engine.", "url": "https://github.com/jrouwe/joltphysics"}, {"name": "stephengold/jolt-jni", "cat": "physics", "lang": "Java / C++", "desc": "JVM & Android bindings for Jolt Physics and V-HACD convex decomposition.", "url": "https://github.com/stephengold/jolt-jni"}, {"name": "princeton-vl/infinigen", "cat": "procedural", "lang": "Python / Blender", "desc": "Procedural generator for photorealistic 3D nature worlds, foliage, and terrain.", "url": "https://github.com/princeton-vl/infinigen"}, {"name": "agmmnn/awesome-blender", "cat": "procedural", "lang": "List", "desc": "Curated directory of Blender add-ons, terrain tools, shaders, and 3D workflows.", "url": "https://github.com/agmmnn/awesome-blender"}, {"name": "Coding-Solo/godot-mcp", "cat": "ai", "lang": "TS / GDScript", "desc": "MCP server enabling AI agents to launch Godot editor, create scenes, and debug.", "url": "https://github.com/Coding-Solo/godot-mcp"}, {"name": "GameDev-Toolkit/awesome-GameDev-tool", "cat": "directories", "lang": "Directory", "desc": "Curated directory of 1,000+ game development tools across 24 categories.", "url": "https://github.com/GameDev-Toolkit/awesome-GameDev-tool"}, {"name": "Calinou/awesome-godot", "cat": "directories", "lang": "Directory", "desc": "Curated list of Godot plugins, add-ons, shaders, templates, and open-source games.", "url": "https://github.com/calinou/awesome-godot"}, {"name": "ishandutta2007/Awesome-Game-Engines", "cat": "directories", "lang": "Directory", "desc": "Comprehensive open-source game engine comparison covering Godot, Bevy, Stride, and O3DE.", "url": "https://github.com/ishandutta2007/Awesome-Game-Engines"}, {"name": "DJLink/list-of-game-engines-and-frameworks", "cat": "directories", "lang": "Directory", "desc": "Master index of 60+ 2D, 3D, narrative, and retro game engines and frameworks.", "url": "https://github.com/DJLink/list-of-game-engines-and-frameworks"}, {"name": "study-game-engines", "cat": "directories", "lang": "GitHub Org", "desc": "Organization collecting physics engines, shader packs, and engine study repos.", "url": "https://github.com/study-game-engines"}];
-      const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#2A343B"/><polygon points="200,78 258,112 258,178 200,212 142,178 142,112" fill="none" stroke="#D99B56" stroke-width="3"/><text x="200" y="246" text-anchor="middle" font-family="monospace" font-size="13" fill="#DFD8CA">PREVIEW UNAVAILABLE</text></svg>');
+<div class="toast" id="toast">Copied to clipboard</div>
 
-      const $ = id => document.getElementById(id);
-      const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-      const fmtFaces = n => { n = Number(n)||0; return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(n); };
-      const isGlb = m => { const u = String(m.raw_url||'').toLowerCase(); return u.endsWith('.glb') || u.endsWith('.gltf'); };
-      const getUid = m => { if (m.uid) return String(m.uid); const match = String(m.viewerUrl||m.source_url||m.raw_url||'').match(/([a-f0-9]{32})$/i); return match ? match[1] : ''; };
-      const getViewerUrl = m => String(m.viewerUrl||m.source_url||(getUid(m)?`https://sketchfab.com/3d-models/${getUid(m)}`:m.raw_url||''));
+<script>
+const PAGE_SIZE = 48;
+const REPOS = [{"name": "gamedev-skills/awesome-gamedev-agent-skills", "cat": "ai", "lang": "Skills / Agents", "desc": "82 game-dev skills with router covering Godot, Unity, Unreal, Bevy, Phaser, Three.js, and Roblox.", "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"}, {"name": "godotengine/godot", "cat": "engines", "lang": "C++ / GDScript", "desc": "Leading open-source 2D & 3D game engine with visual editor, Vulkan rendering, and zero royalties.", "url": "https://github.com/godotengine/godot"}, {"name": "bevyengine/bevy", "cat": "engines", "lang": "Rust", "desc": "Data-driven Rust game engine with ergonomic ECS, modular render graph, and WebGPU support.", "url": "https://github.com/bevyengine/bevy"}, {"name": "o3de/o3de", "cat": "engines", "lang": "C++ / Python", "desc": "Open 3D Engine (Linux Foundation) with Atom PBR renderer and modular Gems architecture.", "url": "https://github.com/o3de/o3de"}, {"name": "stride3d/stride", "cat": "engines", "lang": "C# / .NET", "desc": "Full open-source 2D/3D C# game engine with visual scene editor and modern PBR pipeline.", "url": "https://github.com/stride3d/stride"}, {"name": "turanszkij/WickedEngine", "cat": "engines", "lang": "C++", "desc": "Modern C++ engine with DX12/Vulkan, hardware ray tracing, path tracing, and atmospheric scattering.", "url": "https://github.com/turanszkij/WickedEngine"}, {"name": "cocos/cocos-engine", "cat": "engines", "lang": "TS / C++", "desc": "Mobile and web mini-game optimized 2D/3D engine runtime behind Cocos Creator.", "url": "https://github.com/cocos/cocos-engine"}, {"name": "GaijinEntertainment/DagorEngine", "cat": "engines", "lang": "C++", "desc": "Production-grade AAA open-sourced game engine from Gaijin Entertainment.", "url": "https://github.com/GaijinEntertainment/DagorEngine"}, {"name": "panda3d/panda3d", "cat": "engines", "lang": "C++ / Python", "desc": "Mature open-source 3D rendering and game engine for Python and C++.", "url": "https://github.com/panda3d/panda3d"}, {"name": "crownengine/crown", "cat": "engines", "lang": "C++ / Lua", "desc": "Minimalist data-driven cross-platform game engine built for fast iteration.", "url": "https://github.com/crownengine/crown"}, {"name": "raysan5/raylib", "cat": "frameworks", "lang": "C / C++", "desc": "Clean, zero-bloat 2D/3D game library with 50+ language bindings for fast prototyping.", "url": "https://github.com/raysan5/raylib"}, {"name": "mrdoob/three.js", "cat": "frameworks", "lang": "JavaScript", "desc": "Most popular browser 3D library supporting WebGL2 and WebGPU rendering.", "url": "https://github.com/mrdoob/three.js/"}, {"name": "playcanvas/engine", "cat": "frameworks", "lang": "TS / JS", "desc": "Lightweight 3D WebGL/WebGPU engine with glTF 2.0, PBR, spatial audio, and physics.", "url": "https://github.com/playcanvas/engine"}, {"name": "phaserjs/phaser", "cat": "frameworks", "lang": "JS / TS", "desc": "Fast HTML5 game framework for desktop and mobile browsers with built-in AI skills.", "url": "https://github.com/phaserjs/phaser"}, {"name": "libgdx/libgdx", "cat": "frameworks", "lang": "Java / Kotlin", "desc": "Cross-platform JVM framework powering indie hits like Slay the Spire and Mindustry.", "url": "https://github.com/libgdx/libgdx"}, {"name": "not-fl3/macroquad", "cat": "frameworks", "lang": "Rust", "desc": "Simple cross-platform 2D/3D Rust library with instant compile times and WASM export.", "url": "https://github.com/not-fl3/macroquad"}, {"name": "kitao/pyxel", "cat": "frameworks", "lang": "Rust / Python", "desc": "Retro game engine for Python with built-in sprite, tilemap, and sound editors.", "url": "https://github.com/kitao/pyxel"}, {"name": "google/filament", "cat": "rendering", "lang": "C++ / Android", "desc": "Google real-time PBR rendering engine optimized for Android, iOS, WebGPU, and desktop.", "url": "https://github.com/google/filament"}, {"name": "bkaradzic/bgfx", "cat": "rendering", "lang": "C++", "desc": "Graphics API agnostic rendering library supporting Vulkan, Metal, D3D11/12, and OpenGL.", "url": "https://github.com/bkaradzic/bgfx"}, {"name": "dariomanesku/cmftStudio", "cat": "rendering", "lang": "C++", "desc": "Cross-platform cubemap and HDRI environment filtering tool for PBR lighting.", "url": "https://github.com/dariomanesku/cmftStudio"}, {"name": "jrouwe/JoltPhysics", "cat": "physics", "lang": "C++", "desc": "Multi-core friendly deterministic rigid-body and soft-body physics engine.", "url": "https://github.com/jrouwe/joltphysics"}, {"name": "stephengold/jolt-jni", "cat": "physics", "lang": "Java / C++", "desc": "JVM & Android bindings for Jolt Physics and V-HACD convex decomposition.", "url": "https://github.com/stephengold/jolt-jni"}, {"name": "princeton-vl/infinigen", "cat": "procedural", "lang": "Python / Blender", "desc": "Procedural generator for photorealistic 3D nature worlds, foliage, and terrain.", "url": "https://github.com/princeton-vl/infinigen"}, {"name": "agmmnn/awesome-blender", "cat": "procedural", "lang": "List", "desc": "Curated directory of Blender add-ons, terrain tools, shaders, and 3D workflows.", "url": "https://github.com/agmmnn/awesome-blender"}, {"name": "Coding-Solo/godot-mcp", "cat": "ai", "lang": "TS / GDScript", "desc": "MCP server enabling AI agents to launch Godot editor, create scenes, and debug.", "url": "https://github.com/Coding-Solo/godot-mcp"}, {"name": "GameDev-Toolkit/awesome-GameDev-tool", "cat": "directories", "lang": "Directory", "desc": "Curated directory of 1,000+ game development tools across 24 categories.", "url": "https://github.com/GameDev-Toolkit/awesome-GameDev-tool"}, {"name": "Calinou/awesome-godot", "cat": "directories", "lang": "Directory", "desc": "Curated list of Godot plugins, add-ons, shaders, templates, and open-source games.", "url": "https://github.com/calinou/awesome-godot"}, {"name": "ishandutta2007/Awesome-Game-Engines", "cat": "directories", "lang": "Directory", "desc": "Comprehensive open-source game engine comparison covering Godot, Bevy, Stride, and O3DE.", "url": "https://github.com/ishandutta2007/Awesome-Game-Engines"}, {"name": "DJLink/list-of-game-engines-and-frameworks", "cat": "directories", "lang": "Directory", "desc": "Master index of 60+ 2D, 3D, narrative, and retro game engines and frameworks.", "url": "https://github.com/DJLink/list-of-game-engines-and-frameworks"}, {"name": "study-game-engines", "cat": "directories", "lang": "GitHub Org", "desc": "Organization collecting physics engines, shader packs, and engine study repos.", "url": "https://github.com/study-game-engines"}];
 
-      let toastTimer = null;
-      function showToast(msg) { $('toast').textContent = msg; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200); }
-      async function copyText(text, msg = 'Copied!') {
-        try {
-          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
-          else { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
-          showToast(msg);
-        } catch { showToast('Copy failed'); }
+const ICONS = {
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+  sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+  map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>',
+  audio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  git: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>'
+};
+
+const PAGES = [
+  { id: 'models', label: '3D Models', title: 'AURA <span class="accent">3D ASSET</span> VAULT', sub: 'REALISTIC PBR MODELS &bull; CC-BY VERIFIED &bull; DIRECT .GLB', bar: 'Aura 3D Asset Vault — 3D Asset Repository', icon: ICONS.box, countHint: '1,208' },
+  { id: 'anime', label: 'Anime 3D', title: 'ANIME <span class="accent">&amp; 2D-STYLE</span> 3D', sub: 'CEL-SHADED &bull; TOON &bull; STYLIZED CC-BY MODELS', bar: 'Aura Vault — Anime & 2D-Style 3D Models', icon: ICONS.sparkle, countHint: '1,202' },
+  { id: 'environment', label: 'Environments', title: 'GAME <span class="accent">ENVIRONMENT</span> &amp; LEVELS', sub: 'MODULAR LEVEL KITS &bull; PBR TEXTURES &bull; HDRI SKY &amp; SHADERS', bar: 'Aura Vault — Game Environments & Level Kits', icon: ICONS.map, countHint: '370' },
+  { id: 'audio', label: 'Audio / SFX', title: 'AUDIO <span class="accent">&amp; SFX</span> VAULT', sub: 'ITCH.IO &bull; POPPOP AI &bull; FREESOUND CC0 &bull; BGM &amp; FOLEY', bar: 'Aura Vault — Game Audio & SFX Archive', icon: ICONS.audio, countHint: '204' },
+  { id: 'toolkit', label: 'Toolkit & Fixes', title: 'DEV <span class="accent">TOOLKIT</span> &amp; FIXES', sub: 'ANIMATIONS &bull; VFX &bull; SYSTEMS &bull; UI KITS &bull; GODOT 4 FIXES', bar: 'Aura Vault — Toolkit & Godot 4 Fixes', icon: ICONS.wrench, countHint: '926' },
+  { id: 'prompts', label: 'Prompts', title: 'GAME <span class="accent">IMPROVEMENT</span> PROMPTS', sub: 'LIGHTING &bull; PBR &bull; WATER &bull; POST-FX &bull; PHYSICS &bull; AI', bar: 'Aura Vault — Game Improvement Prompts', icon: ICONS.terminal, countHint: '1,500' },
+  { id: 'skills', label: 'Agent Skills', title: 'GAME DEV <span class="accent">AGENT</span> SKILLS', sub: 'VERIFIED WORKFLOWS &bull; GODOT &bull; UNITY &bull; UNREAL &bull; THREE.JS', bar: 'Aura Vault — Agent Skills Library', icon: ICONS.layers, countHint: '1,500' },
+  { id: 'repos', label: 'Repos', title: 'VERIFIED <span class="accent">OPEN-SOURCE</span> REPOS', sub: 'CURATED GAME ENGINES, PHYSICS, AI &amp; 3D PIPELINES', bar: 'Aura Vault — Open-Source Repositories', icon: ICONS.git, countHint: String(REPOS.length) }
+];
+
+const CAT_STYLES = {
+  'weapons': 'solid-copper',
+  'nature': 'solid-green',
+  'characters': 'solid-slate',
+  'enemies-monsters': 'solid-crimson',
+  'creatures': 'solid-crimson',
+  'small-props': 'solid-ochre',
+  'props': 'solid-ochre',
+  'vehicles': 'solid-blue',
+  'mecha-vehicles': 'solid-blue',
+  'buildings': 'solid-charcoal',
+  'environments': 'solid-green',
+  'level-parts': 'solid-charcoal',
+  'textures': 'solid-green',
+  'animations': 'solid-slate',
+  'effects': 'solid-crimson',
+  'systems': 'solid-blue',
+  'ui': 'solid-ochre',
+  'godot-fixes': 'solid-copper'
+};
+
+const QUICK_CHIPS = {
+  models: ['PBR', 'Animated', 'Low Poly', 'Sword', 'Car', 'Tree', 'Character'],
+  anime: ['Katana', 'Mecha', 'Anime', 'Toon', 'Chibi', 'Shrine', 'Cyberpunk'],
+  environment: ['Road', 'Grass', 'HDRI', 'Night', 'Rain', 'Dungeon', 'Bridge', 'Forest'],
+  audio: ['PopPop AI', 'Itch.io', 'CC0', 'Footstep', 'Gun', 'Rain', 'Car', 'UI', 'BGM'],
+  toolkit: ['Godot', 'Mixamo', 'Fire', 'Explosion', 'Inventory', 'Save', 'Null', 'Android'],
+  prompts: ['HDRI', 'PBR', 'Water', 'Fog', 'Camera', 'IK', 'Bloom', 'Shadow'],
+  skills: ['Verified', 'Godot', 'Unity', 'Unreal', 'Three.js', 'Blender', 'Multiplayer'],
+  repos: ['Engine', 'Godot', '3D', 'Physics', 'AI', 'Shader', 'Procedural']
+};
+
+// App State
+const cache = {};
+let activePage = 'models';
+let activeCat = 'all';
+let activeChip = '';
+let searchQuery = '';
+let sortBy = 'default';
+let visibleCount = PAGE_SIZE;
+let currentFiltered = [];
+let currentInspectItem = null;
+let live3DLoaded = false;
+
+// Theme
+(function initTheme() {
+  const saved = localStorage.getItem('aura-vault-theme');
+  if (saved === 'dark' || saved === 'light') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  updateThemeUI();
+})();
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('aura-vault-theme', next);
+  updateThemeUI();
+}
+function updateThemeUI() {
+  const t = document.documentElement.getAttribute('data-theme') || 'light';
+  const lbl = document.getElementById('themeLabel');
+  if (lbl) lbl.textContent = t === 'dark' ? 'Light' : 'Dark';
+}
+
+// Navigation & Drawer
+function buildNav() {
+  const rail = document.getElementById('railNav');
+  const strip = document.getElementById('pageNavStrip');
+  const mTabs = document.getElementById('mobilePageTabs');
+  const drawer = document.getElementById('drawerNavList');
+
+  rail.innerHTML = PAGES.map(p =>
+    `<button class="rail-btn${p.id===activePage?' active':''}" data-page="${p.id}" data-label="${p.label}" onclick="navigate('${p.id}')" aria-label="${p.label}">${p.icon}</button>`
+  ).join('');
+
+  strip.innerHTML = PAGES.map(p =>
+    `<button class="page-tab-btn${p.id===activePage?' active':''}" data-page="${p.id}" onclick="navigate('${p.id}')">${p.icon}<span>${p.label}</span><span class="count-badge" id="cnt-${p.id}">${p.countHint}</span></button>`
+  ).join('');
+
+  mTabs.innerHTML = PAGES.map(p =>
+    `<button class="m-tab${p.id===activePage?' active':''}" data-page="${p.id}" onclick="navigate('${p.id}')">${p.icon}<span>${p.label}</span></button>`
+  ).join('');
+
+  drawer.innerHTML = PAGES.map(p =>
+    `<button class="drawer-item${p.id===activePage?' active':''}" data-page="${p.id}" onclick="navigate('${p.id}'); closeDrawer();">${p.icon}<span>${p.label}</span></button>`
+  ).join('');
+}
+
+function openDrawer() {
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('mobileDrawer').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('mobileDrawer').classList.remove('open');
+}
+
+function navigate(pageId, pushHash = true) {
+  if (!PAGES.some(p => p.id === pageId)) pageId = 'models';
+  activePage = pageId;
+  activeCat = 'all';
+  activeChip = '';
+  searchQuery = '';
+  visibleCount = PAGE_SIZE;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  if (pushHash) location.hash = '#/' + pageId;
+
+  const meta = PAGES.find(p => p.id === pageId);
+  document.getElementById('pageTitle').innerHTML = meta.title;
+  document.getElementById('pageSubtitle').innerHTML = meta.sub;
+  document.getElementById('topBarTitle').textContent = meta.bar;
+
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-page') === pageId);
+  });
+
+  // Sort dropdown relevant options
+  const sortEl = document.getElementById('sortSelect');
+  const isModelPage = (pageId === 'models' || pageId === 'anime');
+  Array.from(sortEl.options).forEach(opt => {
+    if (opt.value.startsWith('faces-')) opt.hidden = !isModelPage;
+  });
+  if (!isModelPage && sortBy.startsWith('faces-')) {
+    sortBy = 'default';
+    sortEl.value = 'default';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  loadPageData(pageId);
+}
+
+async function fetchJSONCached(key, file) {
+  if (cache[key]) return cache[key];
+  const resp = await fetch(file + '?v=5');
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  const data = await resp.json();
+  cache[key] = data;
+  return data;
+}
+
+async function loadPageData(pageId) {
+  const area = document.getElementById('contentArea');
+  area.innerHTML = '<div class="state-box"><div class="spinner"></div>Loading ' + pageId + '...</div>';
+  document.getElementById('loadMoreWrap').style.display = 'none';
+
+  try {
+    let items = [];
+    if (pageId === 'models') {
+      const d = await fetchJSONCached('catalog', 'catalog.json');
+      items = d.models || [];
+      updateBadge('models', items.length);
+    } else if (pageId === 'anime') {
+      const d = await fetchJSONCached('anime', 'anime-catalog.json');
+      items = d.models || [];
+      updateBadge('anime', items.length);
+    } else if (pageId === 'environment') {
+      const d = await fetchJSONCached('toolkit', 'toolkit.json');
+      items = (d.items || []).filter(x => x.cat === 'level-parts' || x.cat === 'textures');
+      updateBadge('environment', items.length);
+    } else if (pageId === 'audio') {
+      const d = await fetchJSONCached('toolkit', 'toolkit.json');
+      items = (d.items || []).filter(x => x.cat === 'audio');
+      updateBadge('audio', items.length);
+    } else if (pageId === 'toolkit') {
+      const d = await fetchJSONCached('toolkit', 'toolkit.json');
+      items = (d.items || []).filter(x => ['animations','effects','systems','ui','godot-fixes'].includes(x.cat));
+      updateBadge('toolkit', items.length);
+    } else if (pageId === 'prompts') {
+      const d = await fetchJSONCached('prompts', 'prompts.json');
+      items = d.items || [];
+      updateBadge('prompts', items.length);
+    } else if (pageId === 'skills') {
+      const d = await fetchJSONCached('skills', 'skills.json');
+      items = d.items || [];
+      updateBadge('skills', items.length);
+    } else if (pageId === 'repos') {
+      items = REPOS;
+      updateBadge('repos', items.length);
+    }
+    cache['__current_items_' + pageId] = items;
+    renderControls(items);
+    applyFiltersAndRender();
+  } catch (err) {
+    area.innerHTML = `<div class="state-box">Could not load data for this page (${escapeHtml(err.message)}). Please refresh.</div>`;
+  }
+}
+
+function updateBadge(id, num) {
+  const el = document.getElementById('cnt-' + id);
+  if (el) el.textContent = num.toLocaleString();
+}
+
+function itemCategory(it) {
+  return String(it.category || it.cat || 'general').toLowerCase();
+}
+
+function formatLabel(cat) {
+  return String(cat || 'all').replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function renderControls(items) {
+  const counts = {};
+  items.forEach(it => {
+    const c = itemCategory(it);
+    counts[c] = (counts[c] || 0) + 1;
+  });
+  const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+  // Top Stat Cards
+  const statsRow = document.getElementById('statsRow');
+  let statsHtml = `<div class="stat-card total-card${activeCat==='all'?' selected':''}" onclick="setCat('all')">
+    <div class="stat-num">${items.length.toLocaleString()}</div>
+    <div class="stat-label">Total</div>
+  </div>`;
+  cats.slice(0, 7).forEach(c => {
+    statsHtml += `<div class="stat-card${activeCat===c?' selected':''}" onclick="setCat('${escapeAttr(c)}')">
+      <div class="stat-num">${counts[c].toLocaleString()}</div>
+      <div class="stat-label">${escapeHtml(formatLabel(c))}</div>
+    </div>`;
+  });
+  statsRow.innerHTML = statsHtml;
+
+  // Colored Category Pills
+  const pillsEl = document.getElementById('categoryPills');
+  let pillsHtml = `<button class="cat-pill solid-all${activeCat==='all'?' active':''}" onclick="setCat('all')">All (${items.length.toLocaleString()})</button>`;
+  cats.forEach(c => {
+    const styleCls = CAT_STYLES[c] || 'solid-slate';
+    pillsHtml += `<button class="cat-pill ${styleCls}${activeCat===c?' active':''}" onclick="setCat('${escapeAttr(c)}')">${escapeHtml(formatLabel(c))}</button>`;
+  });
+  pillsEl.innerHTML = pillsHtml;
+
+  // Quick Chip Filters
+  const chips = QUICK_CHIPS[activePage] || [];
+  const chipsEl = document.getElementById('quickChips');
+  if (chips.length) {
+    chipsEl.innerHTML = `<span class="quick-chips-label">Quick chip filters:</span>` +
+      chips.map(ch => `<button class="q-chip${activeChip===ch?' active':''}" onclick="toggleChip('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`).join('');
+  } else {
+    chipsEl.innerHTML = '';
+  }
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  visibleCount = PAGE_SIZE;
+  renderControls(cache['__current_items_' + activePage] || []);
+  applyFiltersAndRender();
+}
+
+function toggleChip(chip) {
+  activeChip = (activeChip === chip) ? '' : chip;
+  visibleCount = PAGE_SIZE;
+  renderControls(cache['__current_items_' + activePage] || []);
+  applyFiltersAndRender();
+}
+
+function clearSearch() {
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  visibleCount = PAGE_SIZE;
+  applyFiltersAndRender();
+}
+
+function applyFiltersAndRender() {
+  const all = cache['__current_items_' + activePage] || [];
+  const q = searchQuery.trim().toLowerCase();
+  const qc = activeChip.trim().toLowerCase();
+
+  let list = all.filter(it => {
+    if (activeCat !== 'all' && itemCategory(it) !== activeCat) return false;
+    if (qc) {
+      if (qc === 'pbr' && !it.pbr) return false;
+      else if (qc === 'animated' && !it.animated) return false;
+      else if (qc === 'verified' && !it.verified) return false;
+      else if (!['pbr','animated','verified'].includes(qc)) {
+        const hay = JSON.stringify(it).toLowerCase();
+        if (!hay.includes(qc)) return false;
       }
+    }
+    if (q) {
+      const hay = (
+        (it.name || '') + ' ' +
+        (it.title || '') + ' ' +
+        (it.summary || '') + ' ' +
+        (it.desc || '') + ' ' +
+        (it.scope || '') + ' ' +
+        (it.prompt || '') + ' ' +
+        (it.tags || '') + ' ' +
+        (it.author || '') + ' ' +
+        (it.source || '') + ' ' +
+        (it.lang || '') + ' ' +
+        itemCategory(it)
+      ).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
-      async function fetchJsonSmart(file) {
-        try {
-          const r = await fetch(`${RAW_BASE}${file}?t=${Date.now()}`, { cache: 'no-store' });
-          if (r.ok) return await r.json();
-        } catch {}
-        const r2 = await fetch(`./${file}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
-        return await r2.json();
-      }
+  if (sortBy === 'name') {
+    list = list.slice().sort((a, b) => String(a.name || a.title || '').localeCompare(String(b.name || b.title || '')));
+  } else if (sortBy === 'faces-asc') {
+    list = list.slice().sort((a, b) => (a.faces || a.faceCount || 0) - (b.faces || b.faceCount || 0));
+  } else if (sortBy === 'faces-desc') {
+    list = list.slice().sort((a, b) => (b.faces || b.faceCount || 0) - (a.faces || a.faceCount || 0));
+  }
 
-      // Theme toggle (Light <-> Dark)
-      const savedTheme = localStorage.getItem('aura_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      $('themeToggle').textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
-      $('themeToggle').addEventListener('click', () => {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('aura_theme', next);
-        $('themeToggle').textContent = next === 'dark' ? 'Light' : 'Dark';
-      });
+  currentFiltered = list;
+  renderGrid();
+}
 
-      const state = {
-        real: { loaded: false, data: [], filtered: [], cat: 'all', quick: 'all', page: PAGE_SIZE },
-        anime: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
-        prompts: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
-        skills: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
-        toolkit: { loaded: false, data: [], filtered: [], cat: 'all', page: PAGE_SIZE },
-        repos: { cat: 'all' }
-      };
+function renderGrid() {
+  const area = document.getElementById('contentArea');
+  const meta = document.getElementById('resultsMeta');
+  const moreWrap = document.getElementById('loadMoreWrap');
+  const moreBtn = document.getElementById('loadMoreBtn');
 
-      const REAL_CATS = [
-        ['all','TOTAL','pill-all'], ['weapons','WEAPONS','pill-c1'], ['nature','NATURE','pill-c2'],
-        ['characters','CHARACTERS','pill-c3'], ['enemies-monsters','ENEMIES','pill-c4'],
-        ['small-props','PROPS','pill-c5'], ['vehicles','VEHICLES','pill-c6'], ['buildings','BUILDINGS','pill-c7']
-      ];
-      const ANIME_CATS = [
-        ['all','TOTAL','pill-all'], ['characters','CHARACTERS','pill-c4'], ['weapons','WEAPONS','pill-c1'],
-        ['creatures','CREATURES','pill-c3'], ['environments','ENVIRONMENTS','pill-c2'],
-        ['mecha-vehicles','MECHA','pill-c6'], ['props','PROPS','pill-c5']
-      ];
-      const PROMPT_CATS = [
-        ['all','ALL','pill-all'], ['lighting','LIGHTING','pill-c1'], ['materials','PBR/MATS','pill-c2'],
-        ['water','NATURE/WATER','pill-c3'], ['postfx','POST-FX','pill-c4'], ['camera','CAMERA/FEEL','pill-c5'],
-        ['animation','ANIM/IK','pill-c6'], ['physics','PHYSICS','pill-c4'], ['audio_ui','AUDIO/UI','pill-c2'],
-        ['ai_level','AI/LEVEL','pill-c3'], ['optimization','OPTIMIZE','pill-c7']
-      ];
-      const SKILL_CATS = [
-        ['all','ALL','pill-all'], ['godot','GODOT','pill-c6'], ['unity','UNITY','pill-c7'],
-        ['unreal','UNREAL','pill-c3'], ['web','WEB/3D','pill-c1'], ['other','BLENDER/OTHER','pill-c2'],
-        ['disciplines','DISCIPLINES','pill-c5'], ['genres','GENRES','pill-c4']
-      ];
-      const TOOLKIT_CATS = [
-        ['all','ALL','pill-all'], ['animations','ANIMATIONS','pill-c1'], ['audio','AUDIO/SFX','pill-c2'],
-        ['textures','TEXTURES/SKY','pill-c3'], ['effects','EFFECTS/VFX','pill-c4'], ['systems','GAME PARTS','pill-c5'],
-        ['ui','UI KITS','pill-c6'], ['level-parts','LEVEL KIT','pill-c7'], ['godot-fixes','GODOT FIXES','pill-c4']
-      ];
-      const REPO_CATS = [
-        ['all','ALL','pill-all'], ['engines','ENGINES','pill-c1'], ['frameworks','FRAMEWORKS','pill-c3'],
-        ['rendering','RENDERING','pill-c5'], ['physics','PHYSICS','pill-c4'], ['procedural','PROCEDURAL','pill-c2'],
-        ['ai','AI/MCP','pill-c6'], ['directories','DIRECTORIES','pill-c7']
-      ];
+  const total = currentFiltered.length;
+  const slice = currentFiltered.slice(0, visibleCount);
+  meta.innerHTML = `<span>Showing <strong>${slice.length.toLocaleString()}</strong> of <strong>${total.toLocaleString()}</strong> items</span><span>Page: <strong>${escapeHtml(PAGES.find(p=>p.id===activePage).label)}</strong></span>`;
 
-      function renderAssetsSection(kind) {
-        const st = state[kind];
-        const isAnime = kind === 'anime';
-        const cats = isAnime ? ANIME_CATS : REAL_CATS;
-        const statsEl = $(isAnime ? 'animeStats' : 'realStats');
-        const pillsEl = $(isAnime ? 'animePills' : 'realPills');
-        const gridEl = $(isAnime ? 'animeGrid' : 'realGrid');
-        const metaEl = $(isAnime ? 'animeMeta' : 'realMeta');
-        const moreWrap = $(isAnime ? 'animeMoreWrap' : 'realMoreWrap');
-        const moreBtn = $(isAnime ? 'animeMoreBtn' : 'realMoreBtn');
-        const q = $(isAnime ? 'animeSearch' : 'realSearch').value.trim().toLowerCase();
-        const sort = $(isAnime ? 'animeSort' : 'realSort').value;
+  if (!slice.length) {
+    area.innerHTML = '<div class="state-box">No items matched your search or filter. Try clearing the search box.</div>';
+    moreWrap.style.display = 'none';
+    return;
+  }
 
-        const counts = { all: st.data.length };
-        st.data.forEach(m => counts[m.category] = (counts[m.category]||0)+1);
+  if (activePage === 'models' || activePage === 'anime') {
+    area.innerHTML = `<div class="asset-grid">${slice.map((m, idx) => renderModelCard(m, idx)).join('')}</div>`;
+  } else if (activePage === 'prompts') {
+    area.innerHTML = `<div class="info-grid">${slice.map(renderPromptCard).join('')}</div>`;
+  } else if (activePage === 'skills') {
+    area.innerHTML = `<div class="info-grid">${slice.map(renderSkillCard).join('')}</div>`;
+  } else if (activePage === 'repos') {
+    area.innerHTML = `<div class="info-grid">${slice.map(renderRepoCard).join('')}</div>`;
+  } else {
+    area.innerHTML = `<div class="info-grid">${slice.map(renderToolkitCard).join('')}</div>`;
+  }
 
-        statsEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="stat-card ${k==='all'?(isAnime?'anime-card':'total-card'):''} ${st.cat===k&&k!=='all'?'active-ring':''}" data-acat-kind="${kind}" data-val="${k}"><div class="stat-num">${counts[k]||0}</div><div class="stat-lbl">${lbl}</div></button>`).join('');
-        pillsEl.innerHTML = cats.map(([k, lbl, cls]) => `<button type="button" class="cat-pill ${cls} ${st.cat===k?'active':''}" data-acat-kind="${kind}" data-val="${k}">${lbl}</button>`).join('');
+  if (total > visibleCount) {
+    const rem = total - visibleCount;
+    moreBtn.textContent = `Load More (${Math.min(PAGE_SIZE, rem)} of ${rem.toLocaleString()} left)`;
+    moreWrap.style.display = 'block';
+  } else {
+    moreWrap.style.display = 'none';
+  }
+}
 
-        st.filtered = st.data.filter(m => {
-          if (st.cat !== 'all' && m.category !== st.cat) return false;
-          if (!isAnime && st.quick === 'glb' && !isGlb(m)) return false;
-          if (!isAnime && st.quick === 'animated' && !m.animated) return false;
-          if (q && !`${m.name||''} ${m.author||''} ${m.category||''} ${getUid(m)}`.toLowerCase().includes(q)) return false;
-          return true;
-        });
-        if (sort === 'faces-desc') st.filtered.sort((a,b) => (Number(b.faceCount||b.faces)||0)-(Number(a.faceCount||a.faces)||0));
-        else if (sort === 'faces-asc') st.filtered.sort((a,b) => (Number(a.faceCount||a.faces)||0)-(Number(b.faceCount||b.faces)||0));
-        else if (sort === 'name-asc') st.filtered.sort((a,b) => String(a.name||'').localeCompare(String(b.name||'')));
+function loadMore() {
+  visibleCount += PAGE_SIZE;
+  renderGrid();
+}
 
-        const slice = st.filtered.slice(0, st.page);
-        metaEl.textContent = `Showing ${slice.length} of ${st.filtered.length} models`;
-        if (!slice.length) {
-          gridEl.innerHTML = `<div class="state-box">No models matched this filter.</div>`;
-          moreWrap.style.display = 'none'; return;
-        }
-        gridEl.innerHTML = slice.map((m, idx) => {
-          const direct = isGlb(m), faces = Number(m.faceCount||m.faces)||0;
-          return `<article class="asset-card cat-${esc(m.category||'default')}" data-open-kind="${kind}" data-idx="${idx}">
-            <div class="card-thumb"><img src="${esc(m.thumbnail||FALLBACK_IMG)}" alt="${esc(m.name)}" loading="lazy" decoding="async" data-fb="1" />
-              <div class="card-badges"><span class="cbadge ${direct?'glb':''}">${direct?'GLB':'SF'}</span><span class="cbadge ${isAnime?'anime':'pbr'}">${isAnime?'ANIME':'PBR'}</span></div>
-            </div>
-            <div class="card-footer"><div class="card-cat-kicker">${esc(m.category||'ASSET')}</div><h3 class="card-name">${esc(m.name||'Untitled')}</h3>
-              <div class="card-meta-row"><span class="card-faces">${faces?fmtFaces(faces)+' faces':'Spec N/A'}</span><span class="inspect-chip">Inspect</span></div>
-            </div></article>`;
-        }).join('');
-        gridEl.querySelectorAll('img[data-fb]').forEach(img => img.addEventListener('error', () => { if (!img.dataset.d) { img.dataset.d='1'; img.src=FALLBACK_IMG; } }, { once: true }));
-        const rem = st.filtered.length - slice.length;
-        moreWrap.style.display = rem > 0 ? 'flex' : 'none';
-        if (rem > 0) moreBtn.textContent = `Load More (${rem} remaining)`;
-      }
+function renderModelCard(m, idx) {
+  const thumb = m.thumbnail || '';
+  const faces = Number(m.faces || m.faceCount || 0).toLocaleString();
+  const cat = formatLabel(itemCategory(m));
+  const badge = m.animated ? '<span class="badge-pill green">Animated</span>' : (m.pbr ? '<span class="badge-pill copper">PBR</span>' : '<span class="badge-pill">3D</span>');
+  return `<article class="asset-card" onclick="openInspect(${idx})">
+    ${thumb ? `<img class="asset-card-img" src="${escapeAttr(thumb)}" alt="${escapeAttr(m.name || '3D Model')}" loading="lazy" decoding="async" onerror="this.style.opacity='0';" />` : ''}
+    <div class="asset-card-scrim"></div>
+    <div class="asset-card-top">
+      ${badge}
+      <span class="badge-pill">${escapeHtml(m.size_mb ? m.size_mb + ' MB' : 'CC-BY')}</span>
+    </div>
+    <div class="asset-card-body">
+      <div class="asset-cat-kicker">${escapeHtml(cat)}</div>
+      <h3 class="asset-title">${escapeHtml(m.name || 'Untitled Asset')}</h3>
+      <div class="asset-meta-row">
+        <span>${faces} faces</span>
+        <span class="inspect-mini-btn">Inspect 3D</span>
+      </div>
+    </div>
+  </article>`;
+}
 
-      function openModal(m) {
-        if (!m) return;
-        const direct = isGlb(m), uid = getUid(m), viewerUrl = getViewerUrl(m);
-        const faces = Number(m.faceCount||m.faces)||0, verts = Number(m.vertexCount)||0;
-        $('modalLabel').textContent = `${String(m.style||'REALISTIC').toUpperCase()} / ${String(m.category||'ASSET').toUpperCase()}`;
-        $('modalTitle').textContent = m.name || 'Untitled';
-        if (direct) $('modalStage').innerHTML = `<model-viewer src="${esc(m.raw_url)}" poster="${esc(m.thumbnail||FALLBACK_IMG)}" camera-controls auto-rotate shadow-intensity="1"></model-viewer>`;
-        else {
-          $('modalStage').innerHTML = `<img id="mThumb" src="${esc(m.thumbnail||FALLBACK_IMG)}" alt="${esc(m.name)}" />${uid?'<button type="button" class="stage-embed-btn" id="embedSfBtn">Load 3D Preview</button>':''}`;
-          const eb = $('embedSfBtn'); if (eb && uid) eb.addEventListener('click', () => { $('modalStage').innerHTML = `<iframe title="${esc(m.name)}" src="https://sketchfab.com/models/${encodeURIComponent(uid)}/embed?autostart=1&ui_infos=0&ui_watermark=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`; });
-        }
-        $('modalSpecStrip').innerHTML = `<span>FACES: <strong>${faces?faces.toLocaleString():'N/A'}</strong></span><span>VERTS: <strong>${verts?verts.toLocaleString():'N/A'}</strong></span><span><strong>${m.license||'CC-BY'}</strong></span>`;
-        $('modalActions').innerHTML = direct
-          ? `<a class="mbtn" href="${esc(viewerUrl)}" target="_blank" rel="noopener">Source</a><button type="button" class="mbtn ghost" id="mCopy">Copy GLB</button><a class="mbtn gold" href="${esc(m.raw_url)}" download>Download .GLB</a>`
-          : `<button type="button" class="mbtn" id="mCopy">Copy Link</button><a class="mbtn ghost" href="${esc(viewerUrl)}" target="_blank" rel="noopener">View 3D</a><a class="mbtn gold" href="${esc(viewerUrl)}" target="_blank" rel="noopener">Open Sketchfab</a>`;
-        $('mCopy').addEventListener('click', () => copyText(direct?m.raw_url:viewerUrl, 'URL copied'));
-        $('modalSubmeta').innerHTML = `<span>Author: ${esc(m.author||'Unknown')}</span><span>UID: ${esc(uid||m.id||'N/A')}</span>`;
-        $('modalBackdrop').classList.add('open'); document.body.style.overflow = 'hidden';
-      }
+function tagClass(cat) {
+  if (['audio','weapons','godot-fixes'].includes(cat)) return 'copper';
+  if (['nature','textures','environments'].includes(cat)) return 'green';
+  if (['effects','enemies-monsters','creatures'].includes(cat)) return 'crimson';
+  if (['ui','props','small-props'].includes(cat)) return 'ochre';
+  if (['systems','vehicles','mecha-vehicles'].includes(cat)) return 'blue';
+  return '';
+}
 
-      function renderPrompts() {
-        const st = state.prompts, q = $('promptSearch').value.trim().toLowerCase();
-        const counts = { all: st.data.length }; st.data.forEach(p => counts[p.cat] = (counts[p.cat]||0)+1);
-        $('promptPills').innerHTML = PROMPT_CATS.map(([k,lbl,cls]) => `<button type="button" class="cat-pill ${cls} ${st.cat===k?'active':''}" data-pcat="${k}">${lbl} (${counts[k]||0})</button>`).join('');
-        st.filtered = st.data.filter(p => (st.cat==='all'||p.cat===st.cat) && (!q || `${p.name} ${p.desc} ${p.prompt}`.toLowerCase().includes(q)));
-        const slice = st.filtered.slice(0, st.page);
-        $('promptMeta').textContent = `Showing ${slice.length} of ${st.filtered.length} prompts`;
-        $('promptGrid').innerHTML = slice.map(p => `<article class="dark-card"><div class="dc-top"><span class="dc-kicker">P-${String(p.id).padStart(4,'0')} / ${esc(p.ts)}</span><span class="dc-badge ${p.ts!=='PACK'?'verified':''}">${esc(p.tier)}</span></div><h3 class="dc-title">${esc(p.name)}</h3><p class="dc-desc">${esc(p.desc)}</p><div class="prompt-box">${esc(p.prompt)}</div><div class="dc-foot"><span class="dc-meta">${esc(p.cat)}</span><button type="button" class="dc-btn" data-copy="${esc(p.prompt)}">Copy Prompt</button></div></article>`).join('');
-        const rem = st.filtered.length - slice.length;
-        $('promptMoreWrap').style.display = rem > 0 ? 'flex' : 'none';
-        if (rem > 0) $('promptMoreBtn').textContent = `Load More Prompts (${rem} remaining)`;
-      }
+function renderToolkitCard(t) {
+  const cat = itemCategory(t);
+  const snip = t.snippet ? `<div class="code-snippet">${escapeHtml(t.snippet)}</div>` : '';
+  return `<article class="info-card">
+    <div class="info-card-head">
+      <span class="info-tag ${tagClass(cat)}">${escapeHtml(formatLabel(cat))}</span>
+      <span class="info-source">${escapeHtml(t.source || t.kind || '')}</span>
+    </div>
+    <h3 class="info-title">${escapeHtml(t.title || '')}</h3>
+    <p class="info-desc">${escapeHtml(t.summary || '')}</p>
+    ${snip}
+    <div class="info-actions">
+      ${t.snippet ? `<button class="act-btn" onclick="copyText(${JSON.stringify(t.snippet)})">${ICONS.copy}<span>Copy Code</span></button>` : ''}
+      ${t.url ? `<a class="act-btn primary" href="${escapeAttr(t.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>Open Source</span></a>` : ''}
+    </div>
+  </article>`;
+}
 
-      function renderSkills() {
-        const st = state.skills, q = $('skillSearch').value.trim().toLowerCase();
-        const counts = { all: st.data.length }; st.data.forEach(s => counts[s.cat] = (counts[s.cat]||0)+1);
-        $('skillPills').innerHTML = SKILL_CATS.map(([k,lbl,cls]) => `<button type="button" class="cat-pill ${cls} ${st.cat===k?'active':''}" data-scat="${k}">${lbl} (${counts[k]||0})</button>`).join('');
-        st.filtered = st.data.filter(s => (st.cat==='all'||s.cat===st.cat) && (!q || `${s.name} ${s.scope} ${s.cat}`.toLowerCase().includes(q)));
-        const slice = st.filtered.slice(0, st.page);
-        $('skillMeta').textContent = `Showing ${slice.length} of ${st.filtered.length} skills`;
-        $('skillGrid').innerHTML = slice.map(s => `<article class="dark-card"><div class="dc-top"><span class="dc-kicker">${esc(s.cat)}</span><span class="dc-badge ${s.verified?'verified':''}">${s.verified?'VERIFIED REPO':'MATRIX'}</span></div><h3 class="dc-title">${esc(s.name)}</h3><p class="dc-desc">${esc(s.scope)}</p><div class="dc-foot"><span class="dc-meta">${esc(s.source)}</span><button type="button" class="dc-btn" data-copy="${esc('Apply skill '+s.name+': '+s.scope)}">Copy Cmd</button></div></article>`).join('');
-        const rem = st.filtered.length - slice.length;
-        $('skillMoreWrap').style.display = rem > 0 ? 'flex' : 'none';
-        if (rem > 0) $('skillMoreBtn').textContent = `Load More Skills (${rem} remaining)`;
-      }
+function renderPromptCard(p) {
+  const cat = itemCategory(p);
+  return `<article class="info-card">
+    <div class="info-card-head">
+      <span class="info-tag ${tagClass(cat)}">${escapeHtml(formatLabel(cat))}</span>
+      <span class="info-source">${escapeHtml((p.tier || '').toUpperCase())}${p.source ? ' &bull; ' + escapeHtml(p.source) : ''}</span>
+    </div>
+    <h3 class="info-title">${escapeHtml(p.name || 'Prompt')}</h3>
+    <p class="info-desc">${escapeHtml(p.desc || '')}</p>
+    <div class="code-snippet">${escapeHtml(p.prompt || '')}</div>
+    <div class="info-actions">
+      <button class="act-btn primary" onclick="copyText(${JSON.stringify(p.prompt || '')})">${ICONS.copy}<span>Copy Prompt</span></button>
+    </div>
+  </article>`;
+}
 
-      function renderToolkit() {
-        const st = state.toolkit, q = $('toolkitSearch').value.trim().toLowerCase();
-        const counts = { all: st.data.length }; st.data.forEach(t => counts[t.cat] = (counts[t.cat]||0)+1);
-        $('toolkitPills').innerHTML = TOOLKIT_CATS.map(([k,lbl,cls]) => `<button type="button" class="cat-pill ${cls} ${st.cat===k?'active':''}" data-tcat="${k}">${lbl} (${counts[k]||0})</button>`).join('');
-        st.filtered = st.data.filter(t => (st.cat==='all'||t.cat===st.cat) && (!q || `${t.title} ${t.summary} ${t.snippet} ${t.tags||''} ${t.cat}`.toLowerCase().includes(q)));
-        const slice = st.filtered.slice(0, st.page);
-        $('toolkitMeta').textContent = `Showing ${slice.length} of ${st.filtered.length} items`;
-        if (!slice.length) { $('toolkitGrid').innerHTML = `<div class="state-box">No toolkit items matched this search.</div>`; $('toolkitMoreWrap').style.display='none'; return; }
-        $('toolkitGrid').innerHTML = slice.map(t => {
-          const linkBtn = t.url ? `<a class="rbtn open" style="padding:5px 10px;font-size:0.66rem;" href="${esc(t.url)}" target="_blank" rel="noopener">Open</a>` : '';
-          return `<article class="dark-card"><div class="dc-top"><span class="dc-kicker">${esc(t.cat)}</span><span class="dc-badge ${t.kind==='FIX'||t.kind==='ARCHIVE'?'verified':''}">${esc(t.kind)}</span></div><h3 class="dc-title">${esc(t.title)}</h3><p class="dc-desc">${esc(t.summary)}</p><div class="prompt-box" style="white-space:pre-wrap;word-break:break-word;">${esc(t.snippet)}</div><div class="dc-foot"><span class="dc-meta">${esc(t.source||'Guide')}</span><div style="display:flex;gap:6px;">${linkBtn}<button type="button" class="dc-btn" data-copy="${esc(t.snippet)}">Copy</button></div></div></article>`;
-        }).join('');
-        const rem = st.filtered.length - slice.length;
-        $('toolkitMoreWrap').style.display = rem > 0 ? 'flex' : 'none';
-        if (rem > 0) $('toolkitMoreBtn').textContent = `Load More Toolkit Items (${rem} remaining)`;
-      }
+function renderSkillCard(s) {
+  const cat = itemCategory(s);
+  return `<article class="info-card">
+    <div class="info-card-head">
+      <span class="info-tag ${s.verified ? 'green' : tagClass(cat)}">${s.verified ? 'Verified' : escapeHtml(formatLabel(cat))}</span>
+      <span class="info-source">${escapeHtml(formatLabel(cat))}</span>
+    </div>
+    <h3 class="info-title">${escapeHtml(s.name || 'Skill')}</h3>
+    <p class="info-desc">${escapeHtml(s.scope || '')}</p>
+    <div class="info-actions">
+      <button class="act-btn" onclick="copyText(${JSON.stringify(s.name || '')})">${ICONS.copy}<span>Copy Name</span></button>
+      ${s.url ? `<a class="act-btn primary" href="${escapeAttr(s.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>Open Repo</span></a>` : ''}
+    </div>
+  </article>`;
+}
 
-      function renderRepos() {
-        const q = $('repoSearch').value.trim().toLowerCase(), cat = state.repos.cat;
-        const counts = { all: REPOS.length }; REPOS.forEach(r => counts[r.cat] = (counts[r.cat]||0)+1);
-        $('repoPills').innerHTML = REPO_CATS.map(([k,lbl,cls]) => `<button type="button" class="cat-pill ${cls} ${cat===k?'active':''}" data-rcat="${k}">${lbl} (${counts[k]||0})</button>`).join('');
-        const list = REPOS.filter(r => (cat==='all'||r.cat===cat) && (!q || `${r.name} ${r.desc} ${r.lang}`.toLowerCase().includes(q)));
-        $('repoMeta').textContent = `Showing ${list.length} of ${REPOS.length} verified repositories`;
-        $('repoGrid').innerHTML = list.map(r => `<article class="repo-card"><div class="repo-top"><span class="repo-cat-tag">${esc(r.cat)}</span><span class="repo-lang">${esc(r.lang)}</span></div><h3 class="repo-name">${esc(r.name)}</h3><p class="repo-desc">${esc(r.desc)}</p><div class="repo-actions"><a class="rbtn open" href="${esc(r.url)}" target="_blank" rel="noopener">Open Repo</a><button type="button" class="rbtn" data-copy="${esc(r.url)}">Copy URL</button></div></article>`).join('');
-      }
+function renderRepoCard(r) {
+  const cat = itemCategory(r);
+  return `<article class="info-card">
+    <div class="info-card-head">
+      <span class="info-tag ${tagClass(cat)}">${escapeHtml(formatLabel(cat))}</span>
+      <span class="info-source">${escapeHtml(r.lang || '')}</span>
+    </div>
+    <h3 class="info-title">${escapeHtml(r.name || '')}</h3>
+    <p class="info-desc">${escapeHtml(r.desc || '')}</p>
+    <div class="info-actions">
+      <button class="act-btn" onclick="copyText(${JSON.stringify(r.url || '')})">${ICONS.copy}<span>Copy URL</span></button>
+      <a class="act-btn primary" href="${escapeAttr(r.url || '#')}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>GitHub</span></a>
+    </div>
+  </article>`;
+}
 
-      async function ensureLoaded(view) {
-        if (view === 'realistic' && !state.real.loaded) {
-          const d = await fetchJsonSmart('catalog.json');
-          state.real.data = Array.isArray(d) ? d : (d.models || []);
-          state.real.loaded = true; $('realHero').textContent = `${state.real.data.length.toLocaleString()} PBR ASSETS`;
-          renderAssetsSection('real');
-        } else if (view === 'anime' && !state.anime.loaded) {
-          const d = await fetchJsonSmart('anime-catalog.json');
-          state.anime.data = Array.isArray(d) ? d : (d.models || []);
-          state.anime.loaded = true; $('animeHero').textContent = `${state.anime.data.length.toLocaleString()} ANIME MODELS`;
-          renderAssetsSection('anime');
-        } else if (view === 'prompts' && !state.prompts.loaded) {
-          const d = await fetchJsonSmart('prompts.json');
-          state.prompts.data = d.items || d || [];
-          state.prompts.loaded = true; $('promptHero').textContent = `${state.prompts.data.length.toLocaleString()} PROMPTS`;
-          renderPrompts();
-        } else if (view === 'toolkit' && !state.toolkit.loaded) {
-          const d = await fetchJsonSmart('toolkit.json');
-          state.toolkit.data = d.items || d || [];
-          state.toolkit.loaded = true; $('toolkitHero').textContent = `${state.toolkit.data.length.toLocaleString()} ITEMS / 8 CATEGORIES`;
-          renderToolkit();
-        } else if (view === 'skills' && !state.skills.loaded) {
-          const d = await fetchJsonSmart('skills.json');
-          state.skills.data = d.items || d || [];
-          state.skills.loaded = true; $('skillHero').textContent = `${state.skills.data.length.toLocaleString()} SKILLS`;
-          renderSkills();
-        }
-      }
+// Inspect 3D Modal
+function openInspect(idx) {
+  const m = currentFiltered[idx];
+  if (!m) return;
+  currentInspectItem = m;
+  live3DLoaded = false;
 
-      function switchView(view) {
-        document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${view}`));
-        document.querySelectorAll('.page-tab, .side-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-        $('sidebar').classList.remove('open'); $('sidebarScrim').classList.remove('open');
-        ensureLoaded(view).catch(err => showToast('Load error: ' + err.message));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+  const stage = document.getElementById('inspectStage');
+  stage.innerHTML = `<div class="stage-ring"></div><img id="inspectImg" src="${escapeAttr(m.thumbnail || '')}" alt="${escapeAttr(m.name || '')}" />`;
 
-      $('menuBtn').addEventListener('click', () => { const o = !$('sidebar').classList.contains('open'); $('sidebar').classList.toggle('open', o); $('sidebarScrim').classList.toggle('open', o); });
-      $('sidebarScrim').addEventListener('click', () => { $('sidebar').classList.remove('open'); $('sidebarScrim').classList.remove('open'); });
-      $('brandHomeBtn').addEventListener('click', () => switchView('realistic'));
-      $('copyRealJson').addEventListener('click', () => copyText(RAW_BASE + 'catalog.json', 'catalog.json URL copied'));
-      $('copyAnimeJson').addEventListener('click', () => copyText(RAW_BASE + 'anime-catalog.json', 'anime-catalog.json URL copied'));
-      $('copyInstallBtn').addEventListener('click', () => copyText('npx skills add gamedev-skills/awesome-gamedev-agent-skills -y', 'Install command copied'));
-      $('copyPromptsBtn').addEventListener('click', () => copyText(state.prompts.filtered.slice(0, state.prompts.page).map(p => `${p.id}. ${p.name}: ${p.prompt}`).join('\n\n'), 'Visible prompts copied'));
-      $('copyToolkitJson').addEventListener('click', () => copyText(RAW_BASE + 'toolkit.json', 'toolkit.json URL copied'));
-      $('copyReposBtn').addEventListener('click', () => copyText(REPOS.map(r => `${r.name} - ${r.url}`).join('\n'), 'Repo URLs copied'));
+  document.getElementById('inspectTitle').textContent = m.name || 'Untitled Asset';
+  document.getElementById('inspectAuthor').textContent = `${m.author || 'Sketchfab Artist'} • ${m.license || 'CC Attribution'}`;
 
-      document.addEventListener('click', e => {
-        const vb = e.target.closest('[data-view]'); if (vb) { switchView(vb.dataset.view); return; }
-        const ac = e.target.closest('[data-acat-kind]'); if (ac) { state[ac.dataset.acatKind].cat = ac.dataset.val; state[ac.dataset.acatKind].page = PAGE_SIZE; renderAssetsSection(ac.dataset.acatKind); return; }
-        const pc = e.target.closest('[data-pcat]'); if (pc) { state.prompts.cat = pc.dataset.pcat; state.prompts.page = PAGE_SIZE; renderPrompts(); return; }
-        const sc = e.target.closest('[data-scat]'); if (sc) { state.skills.cat = sc.dataset.scat; state.skills.page = PAGE_SIZE; renderSkills(); return; }
-        const tc = e.target.closest('[data-tcat]'); if (tc) { state.toolkit.cat = tc.dataset.tcat; state.toolkit.page = PAGE_SIZE; renderToolkit(); return; }
-        const rc = e.target.closest('[data-rcat]'); if (rc) { state.repos.cat = rc.dataset.rcat; renderRepos(); return; }
-        const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp.dataset.copy, 'Copied!'); return; }
-        const card = e.target.closest('[data-open-kind]'); if (card) openModal(state[card.dataset.openKind].filtered[Number(card.dataset.idx)]);
-      });
+  const faces = Number(m.faces || m.faceCount || 0).toLocaleString();
+  const verts = m.vertexCount ? ` | VERTS: ${Number(m.vertexCount).toLocaleString()}` : '';
+  const pbr = m.pbr ? ' | PBR' : (m.style ? ` | ${String(m.style).toUpperCase()}` : '');
+  const anim = m.animated ? ' | ANIMATED' : '';
+  document.getElementById('inspectStats').textContent = `FACES: ${faces}${verts}${pbr}${anim}`;
+  document.getElementById('inspectLiveLabel').textContent = 'Inspect 3D';
+  document.getElementById('inspectDownloadBtn').href = m.raw_url || m.source_url || m.viewerUrl || '#';
 
-      document.querySelectorAll('[data-rq]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-rq]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); state.real.quick = b.dataset.rq; state.real.page = PAGE_SIZE; renderAssetsSection('real'); }));
-      $('realSearch').addEventListener('input', () => { state.real.page = PAGE_SIZE; renderAssetsSection('real'); });
-      $('realSort').addEventListener('change', () => renderAssetsSection('real'));
-      $('realMoreBtn').addEventListener('click', () => { state.real.page += PAGE_SIZE; renderAssetsSection('real'); });
-      $('animeSearch').addEventListener('input', () => { state.anime.page = PAGE_SIZE; renderAssetsSection('anime'); });
-      $('animeSort').addEventListener('change', () => renderAssetsSection('anime'));
-      $('animeMoreBtn').addEventListener('click', () => { state.anime.page += PAGE_SIZE; renderAssetsSection('anime'); });
-      $('promptSearch').addEventListener('input', () => { state.prompts.page = PAGE_SIZE; renderPrompts(); });
-      $('promptMoreBtn').addEventListener('click', () => { state.prompts.page += PAGE_SIZE; renderPrompts(); });
-      $('skillSearch').addEventListener('input', () => { state.skills.page = PAGE_SIZE; renderSkills(); });
-      $('skillMoreBtn').addEventListener('click', () => { state.skills.page += PAGE_SIZE; renderSkills(); });
-      $('toolkitSearch').addEventListener('input', () => { state.toolkit.page = PAGE_SIZE; renderToolkit(); });
-      $('toolkitMoreBtn').addEventListener('click', () => { state.toolkit.page += PAGE_SIZE; renderToolkit(); });
-      $('repoSearch').addEventListener('input', renderRepos);
+  document.getElementById('inspectBackdrop').classList.add('open');
+}
 
-      const closeModal = () => { $('modalBackdrop').classList.remove('open'); $('modalStage').innerHTML = ''; document.body.style.overflow = ''; };
-      $('modalClose').addEventListener('click', closeModal);
-      $('modalBackdrop').addEventListener('click', e => { if (e.target === $('modalBackdrop')) closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modalBackdrop').classList.contains('open')) closeModal(); });
+function toggleLive3D() {
+  if (!currentInspectItem) return;
+  const stage = document.getElementById('inspectStage');
+  const lbl = document.getElementById('inspectLiveLabel');
+  if (live3DLoaded) {
+    live3DLoaded = false;
+    stage.innerHTML = `<div class="stage-ring"></div><img id="inspectImg" src="${escapeAttr(currentInspectItem.thumbnail || '')}" alt="${escapeAttr(currentInspectItem.name || '')}" />`;
+    lbl.textContent = 'Inspect 3D';
+    return;
+  }
+  const uid = currentInspectItem.uid;
+  if (!uid) {
+    window.open(currentInspectItem.viewerUrl || currentInspectItem.source_url, '_blank');
+    return;
+  }
+  live3DLoaded = true;
+  lbl.textContent = 'Show Preview';
+  stage.innerHTML = `<iframe title="3D Model Viewer" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/${encodeURIComponent(uid)}/embed?autostart=1&ui_theme=dark&dnt=1"></iframe>`;
+}
 
-      renderRepos();
-      ensureLoaded('realistic').catch(err => { $('realGrid').innerHTML = `<div class="state-box">Could not load catalog: ${esc(err.message)}</div>`; });
-    })();
-  </script>
+function closeInspect() {
+  document.getElementById('inspectBackdrop').classList.remove('open');
+  document.getElementById('inspectStage').innerHTML = '';
+  live3DLoaded = false;
+  currentInspectItem = null;
+}
+
+function copyInspectLink() {
+  if (!currentInspectItem) return;
+  copyText(currentInspectItem.raw_url || currentInspectItem.source_url || currentInspectItem.viewerUrl || '');
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('Copied to clipboard');
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, '&#39;');
+}
+
+// Listeners
+let searchDebounce = null;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  document.getElementById('searchClear').style.display = searchQuery ? 'flex' : 'none';
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    visibleCount = PAGE_SIZE;
+    applyFiltersAndRender();
+  }, 150);
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => {
+  sortBy = e.target.value;
+  applyFiltersAndRender();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeInspect();
+});
+
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+  if (h && PAGES.some(p => p.id === h) && h !== activePage) {
+    navigate(h, false);
+  }
+});
+
+// Boot
+buildNav();
+const initialHash = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+navigate(PAGES.some(p => p.id === initialHash) ? initialHash : 'models', false);
+</script>
 </body>
 </html>

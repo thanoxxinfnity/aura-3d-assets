@@ -3,320 +3,1768 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura AI — Realistic PBR 3D Asset Vault</title>
+  <title>Aura Asset Vault — Archival Specimen Index</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     :root {
-      --bg: #0b0c0f;
-      --surface: #13151a;
-      --surface-hover: #1a1d24;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hi: rgba(245, 185, 92, 0.45);
-      --amber: #f5b95c;
-      --text: #f4f4f6;
-      --muted: #989ca8;
+      --paper: #F3EFE6;
+      --paper-deep: #EAE3D5;
+      --sheet: #FBF9F4;
+      --ink: #1E1B18;
+      --ink-soft: #5E564C;
+      --ink-muted: #847A6E;
+      --rule: #D6CCB9;
+      --vermilion: #C94A29;
+      --vermilion-soft: #F7E5DF;
+      --sage: #3D6051;
+      --sage-soft: #E2ECE7;
+      --ochre: #B87B1F;
+      --ochre-soft: #F6EBD6;
+      --slate: #354E63;
+      --slate-soft: #E2E9EF;
+      --shadow-sm: 2px 2px 0 #1E1B18;
+      --shadow-md: 4px 4px 0 #1E1B18;
+      --shadow-lg: 6px 6px 0 #1E1B18;
+      --radius: 10px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 185, 92, 0.09), transparent 65%),
-        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(120, 140, 185, 0.07), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, sans-serif;
+      margin: 0;
       min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(30, 27, 24, 0.13) 0.9px, transparent 0.9px),
+        linear-gradient(to right, rgba(30, 27, 24, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 27, 24, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px, 96px 96px, 96px 96px;
+      background-position: 0 0, 0 0, 0 0;
+      -webkit-font-smoothing: antialiased;
     }
-    nav {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(11, 12, 15, 0.86);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+
+    /* Top Archival Ruler Strip */
+    .ruler-strip {
+      height: 10px;
+      background:
+        repeating-linear-gradient(
+          to right,
+          var(--ink) 0 1px,
+          transparent 1px 8px
+        ),
+        repeating-linear-gradient(
+          to right,
+          var(--vermilion) 0 2px,
+          transparent 2px 64px
+        );
+      background-color: var(--paper-deep);
+      border-bottom: 1.5px solid var(--ink);
     }
-    .nav-in {
-      max-width: 1360px; margin: 0 auto; padding: 0 24px; height: 70px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
+
+    /* Masthead */
+    .masthead {
+      padding: 22px 0 18px;
+      border-bottom: 1.5px solid var(--ink);
+      background: rgba(243, 239, 230, 0.88);
+      backdrop-filter: blur(6px);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    .brand-mark {
-      width: 28px; height: 28px; border-radius: 8px;
-      background: linear-gradient(135deg, #f5b95c, #c87d20);
-      display: grid; place-items: center; color: #0b0c0f; font-weight: 900; font-size: 0.85rem;
+
+    .brand-seal {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--sheet);
+      border: 1.8px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
     }
-    .nav-right { display: flex; gap: 10px; align-items: center; }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .brand-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dot-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      display: inline-block;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Tactile 2D Buttons */
     .btn {
-      background: var(--amber); color: #0b0c0f; border: none;
-      padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 0.84rem;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-      transition: transform 0.15s, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .btn-ghost {
-      background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border);
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-md);
+      background: #FFFDF9;
     }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.22); }
-    .wrap { max-width: 1360px; margin: 0 auto; padding: 40px 24px 80px; }
-    .hero { margin-bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(245,185,92,0.12); border: 1px solid rgba(245,185,92,0.32);
-      color: var(--amber); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600;
-      margin-bottom: 12px;
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
     }
-    h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 8px; }
-    .hero p { color: var(--muted); max-width: 640px; font-size: 0.98rem; line-height: 1.55; }
-    .toolbar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; margin-bottom: 26px; display: flex; flex-direction: column; gap: 14px;
+
+    .btn-accent {
+      background: var(--vermilion);
+      color: #FFFBF7;
     }
-    .search-in {
-      width: 100%; background: #0c0d11; border: 1px solid var(--border); color: var(--text);
-      padding: 12px 16px; border-radius: 10px; font-size: 0.94rem; outline: none;
+
+    .btn-accent:hover {
+      background: #B53E20;
+      color: #FFFBF7;
     }
-    .search-in:focus { border-color: var(--amber); }
-    .cats { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-      transition: all 0.15s;
+
+    .btn-sage {
+      background: var(--sage);
+      color: #F6FBF8;
     }
-    .cat.active, .cat:hover { background: var(--amber); color: #0b0c0f; border-color: var(--amber); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+
+    .btn-sage:hover {
+      background: #314F42;
+      color: #F6FBF8;
     }
-    .card:hover { transform: translateY(-5px); border-color: var(--border-hi); box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
-    .thumb {
-      position: relative; aspect-ratio: 16/10; background: #090a0d; overflow: hidden; cursor: pointer;
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      border-radius: 7px;
     }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-    .card:hover .thumb img { transform: scale(1.04); }
-    .badges {
-      position: absolute; top: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
-    .b-pbr {
-      background: rgba(11,12,15,0.82); backdrop-filter: blur(8px);
-      border: 1px solid rgba(245,185,92,0.45); color: var(--amber);
-      padding: 3px 9px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600;
+
+    /* Archive Dossier Header / Stats */
+    .dossier-bar {
+      padding: 20px 0 14px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: stretch;
     }
-    .b-sz {
-      background: rgba(11,12,15,0.82); backdrop-filter: blur(8px); color: #e2e5ee;
-      padding: 3px 9px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+
+    .intro-sheet {
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
     }
-    .inspect-pill {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(11,12,15,0.86); border: 1px solid rgba(255,255,255,0.22); color: #fff;
-      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+
+    .intro-sheet::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: -12px;
+      width: 90px;
+      height: 90px;
+      opacity: 0.08;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          var(--ink) 0 2px,
+          transparent 2px 8px
+        );
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .intro-sheet p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.48;
+      max-width: 60ch;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .stat-tile .num {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .stat-tile .lbl {
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-tile.highlight .num {
+      color: var(--vermilion);
+    }
+
+    /* Sticky Control Workbench */
+    .workbench {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 239, 230, 0.94);
       backdrop-filter: blur(8px);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 12px 0;
+      margin-bottom: 22px;
     }
-    .body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .body h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
-    .meta { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 220px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 36px 9px 36px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--sheet);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--vermilion);
+      box-shadow: 2px 2px 0 var(--vermilion);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    .select-wrap {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .sort-select {
+      appearance: none;
+      padding: 9px 32px 9px 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--sheet);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .quick-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip-toggle:hover {
+      background: var(--paper-deep);
+      color: var(--ink);
+    }
+
+    .chip-toggle.active {
+      background: var(--ink);
+      color: var(--sheet);
+    }
+
+    /* Category Drawer Tabs */
+    .cat-rail {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .cat-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--sheet);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .cat-tab svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .cat-tab .count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+      border: 1px solid rgba(30, 27, 24, 0.2);
+    }
+
+    .cat-tab:hover {
+      background: #FFFDF8;
+      transform: translateY(-1px);
+    }
+
+    .cat-tab.active {
+      background: var(--vermilion);
+      color: #FFFBF7;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-tab.active .count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFBF7;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Status Line */
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--sage);
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    .source-pill.fallback {
+      border-color: var(--ochre);
+      background: var(--ochre-soft);
+      color: var(--ochre);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Specimen Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+      padding-bottom: 24px;
+    }
+
+    /* Specimen Card */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--sheet);
+      border: 1.6px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Crop Marks */
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      background: var(--paper-deep);
+      border-bottom: 1.2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+    }
+
+    .spec-id {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .spec-cat {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .thumb-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #E4DDD0;
+      border-bottom: 1.2px solid var(--ink);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .card:hover .thumb-frame img {
+      transform: scale(1.035);
+    }
+
+    .thumb-overlay-stamps {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1.2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(251, 249, 244, 0.94);
+      color: var(--ink);
+    }
+
+    .stamp.pbr {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .stamp.anim {
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      border-color: var(--ochre);
+    }
+
+    .stamp.glb {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    .stamp.sf {
+      background: var(--slate-soft);
+      color: var(--slate);
+      border-color: var(--slate);
+    }
+
+    .card-body {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5em;
+    }
+
+    .card-author {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spec-strip {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+    }
+
+    .lic-tag {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--paper-deep);
+      border: 1px solid rgba(30, 27, 24, 0.16);
+      font-size: 0.65rem;
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-actions {
+      margin-top: 11px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
     .abtn {
-      padding: 9px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
-      text-align: center; text-decoration: none; cursor: pointer;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1.3px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.1s ease;
     }
-    .abtn:hover { background: rgba(255,255,255,0.09); }
-    .abtn.dl { background: var(--amber); color: #0b0c0f; border-color: var(--amber); }
-    /* Studio 3D Modal */
-    .modal {
-      position: fixed; inset: 0; background: rgba(5,6,9,0.88); backdrop-filter: blur(14px);
-      z-index: 60; display: none; align-items: center; justify-content: center; padding: 18px;
+
+    .abtn:hover {
+      background: var(--paper-deep);
     }
-    .modal.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 920px; background: var(--surface); border: 1px solid var(--border-hi);
-      border-radius: 20px; overflow: hidden; box-shadow: 0 36px 100px rgba(0,0,0,0.85);
+
+    .abtn.primary {
+      background: var(--ink);
+      color: var(--sheet);
     }
-    .m-head {
-      display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;
-      border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+
+    .abtn.primary:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
     }
-    .env-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .env-btn {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 11px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+
+    .abtn svg {
+      width: 13px;
+      height: 13px;
     }
-    .env-btn.active { background: var(--amber); color: #0b0c0f; border-color: var(--amber); }
-    model-viewer {
-      width: 100%; height: 470px; transition: background 0.35s ease;
-      background: radial-gradient(circle at 50% 42%, #2b2f3a 0%, #111319 65%, #07080b 100%);
+
+    /* Load More & Empty & Loading */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 42px;
     }
-    .m-foot {
-      padding: 15px 20px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+
+    .state-panel {
+      grid-column: 1 / -1;
+      background: var(--sheet);
+      border: 1.6px dashed var(--ink);
+      border-radius: 12px;
+      padding: 46px 24px;
+      text-align: center;
     }
+
+    .state-panel svg {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 12px;
+      color: var(--vermilion);
+    }
+
+    .state-panel h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+
+    .state-panel p {
+      margin: 0 auto 14px;
+      max-width: 44ch;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    /* Specimen Inspection Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(24, 21, 18, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--sheet);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--paper-deep);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .modal-head-info {
+      min-width: 0;
+    }
+
+    .modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--vermilion);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .modal-title {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .close-btn:hover {
+      background: var(--vermilion);
+      color: #FFFBF7;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      overflow-y: auto;
+    }
+
+    .modal-stage {
+      position: relative;
+      min-height: 340px;
+      background: #E4DDD0;
+      border-right: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .modal-stage img,
+    .modal-stage iframe,
+    .modal-stage model-viewer {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .embed-trigger {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+    }
+
+    .modal-details {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .spec-table tr {
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    .spec-table th {
+      text-align: left;
+      padding: 7px 6px 7px 0;
+      color: var(--ink-muted);
+      font-weight: 500;
+      width: 40%;
+    }
+
+    .spec-table td {
+      padding: 7px 0;
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-actions .btn {
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1.5px solid var(--ink);
+      background: var(--paper-deep);
+      padding: 18px 0 28px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a {
+      color: var(--vermilion);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast */
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--amber); color: #0b0c0f; padding: 10px 20px; border-radius: 999px;
-      font-weight: 800; font-size: 0.84rem; z-index: 80; transition: transform 0.22s;
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--sheet);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Skeleton Loader */
+    .skeleton-card {
+      background: var(--sheet);
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 295px;
+      position: relative;
+    }
+
+    .skeleton-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 253, 248, 0.75) 45%,
+        transparent 70%
+      );
+      animation: shimmer 1.3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .dossier-bar {
+        grid-template-columns: 1fr;
+      }
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+      .modal-stage {
+        border-right: none;
+        border-bottom: 1.5px solid var(--ink);
+        min-height: 250px;
+      }
+      .modal-stage img,
+      .modal-stage iframe,
+      .modal-stage model-viewer {
+        min-height: 250px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 14px; }
+      .masthead { padding: 16px 0 14px; }
+      .stats-grid { gap: 7px; }
+      .stat-tile { padding: 10px; }
+      .stat-tile .num { font-size: 1.3rem; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .masthead-actions .btn { padding: 8px 11px; font-size: 0.78rem; }
+    }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-in">
-      <div class="brand"><span class="brand-mark">A</span> AURA 3D VAULT</div>
-      <div class="nav-right">
-        <button class="btn btn-ghost" onclick="copyText(CATALOG_URL)">Copy AI JSON</button>
-        <a class="btn" href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  <div class="ruler-strip" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">
+          <!-- Bespoke 2D Specimen Compass / Vault Stamp -->
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <rect x="4" y="4" width="32" height="32" rx="6" stroke="#1E1B18" stroke-width="2" stroke-dasharray="3 2"/>
+            <polygon points="20,9 31,15.5 31,26.5 20,33 9,26.5 9,15.5" fill="#F7E5DF" stroke="#1E1B18" stroke-width="2"/>
+            <line x1="20" y1="9" x2="20" y2="21" stroke="#C94A29" stroke-width="2"/>
+            <line x1="9" y1="15.5" x2="20" y2="21" stroke="#1E1B18" stroke-width="1.8"/>
+            <line x1="31" y1="15.5" x2="20" y2="21" stroke="#1E1B18" stroke-width="1.8"/>
+            <circle cx="20" cy="21" r="2.6" fill="#C94A29" stroke="#1E1B18" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Aura Asset Vault</h1>
+          <div class="brand-meta">
+            <span>Specimen Index</span>
+            <span class="dot-sep"></span>
+            <span id="metaVersion">v3.3.0</span>
+            <span class="dot-sep"></span>
+            <span>PBR &amp; CC-Safe Archive</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="masthead-actions">
+        <button class="btn" id="copyCatalogBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy JSON URL
+        </button>
+        <a class="btn btn-accent" href="https://github.com/thanoxxinfnity/aura-3d-assets" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          GitHub Repo
+        </a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="pill" id="statsPill">LOADING REALISTIC PBR VAULT...</div>
-        <h1>Realistic PBR 3D Assets</h1>
-        <p>Hand-filtered Sketchfab PBR Metalness `.glb` models for realistic 3D games — zero blocky toys. Click any card to inspect in the interactive 3D studio viewer with live lighting presets.</p>
+  <main>
+    <section class="container dossier-bar">
+      <div class="intro-sheet">
+        <div>
+          <div class="intro-kicker">Curated Game-Dev Specimen Drawer</div>
+          <p>
+            A quiet, flat-indexed library of realistic PBR assets — weapons, foliage, characters, monsters, props, vehicles, and ruins. Every entry is stamped with polygon count, license status, and direct access links.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile highlight">
+          <div class="num" id="statTotal">—</div>
+          <div class="lbl">Total Specimens</div>
+        </div>
+        <div class="stat-tile">
+          <div class="num" id="statGlb">—</div>
+          <div class="lbl">Direct .GLB</div>
+        </div>
+        <div class="stat-tile">
+          <div class="num" id="statCcBy">—</div>
+          <div class="lbl">CC-BY Verified</div>
+        </div>
       </div>
     </section>
 
-    <section class="toolbar">
-      <input class="search-in" id="q" placeholder="Search realistic models (e.g. zombie, knight, ak74, bmw, lamborghini, mansion, rock, barrel)..." oninput="render()" />
-      <div class="cats" id="catTabs"></div>
+    <section class="workbench">
+      <div class="container">
+        <div class="controls-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search rifle, pine tree, zombie, car, author, UID..."
+              autocomplete="off"
+            />
+            <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="quick-toggles" role="group" aria-label="Quick Filters">
+            <button type="button" class="chip-toggle active" data-quick="all">All</button>
+            <button type="button" class="chip-toggle" data-quick="glb">Direct .GLB</button>
+            <button type="button" class="chip-toggle" data-quick="animated">Animated</button>
+            <button type="button" class="chip-toggle" data-quick="ccby">CC-BY Only</button>
+          </div>
+
+          <div class="select-wrap">
+            <select id="sortSelect" class="sort-select" aria-label="Sort models">
+              <option value="featured">Sort: Archive Order</option>
+              <option value="faces-desc">Sort: Highest Detail</option>
+              <option value="faces-asc">Sort: Game-Ready (Low Faces)</option>
+              <option value="name-asc">Sort: Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <nav class="cat-rail" id="catRail" aria-label="Asset Categories"></nav>
+      </div>
     </section>
 
-    <div class="grid" id="grid"></div>
+    <section class="container">
+      <div class="results-meta">
+        <span id="resultsCount">Loading archive index…</span>
+        <span id="sourcePill" class="source-pill">
+          <span class="pulse-dot"></span>
+          <span>Syncing catalog…</span>
+        </span>
+      </div>
+
+      <div class="grid" id="assetGrid">
+        <!-- Skeleton Placeholders -->
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+        <div class="skeleton-card"><div class="skeleton-shimmer"></div></div>
+      </div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button type="button" class="btn" id="loadMoreBtn">
+          Load More Specimens
+        </button>
+      </div>
+    </section>
   </main>
 
-  <div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-box">
-      <div class="m-head">
-        <div>
-          <strong id="mTitle" style="font-size:1.05rem;">Model</strong>
-          <div id="mSub" style="font-size:0.78rem;color:var(--muted);"></div>
+  <footer>
+    <div class="container footer-inner">
+      <span>Aura Asset Vault · 2D Specimen Interface · Zero-build static archive</span>
+      <span>Data synced live from <a href="https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/catalog.json" target="_blank" rel="noopener">GitHub Raw catalog.json</a></span>
+    </div>
+  </footer>
+
+  <!-- Specimen Inspection Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <div class="modal-kicker" id="modalKicker">Specimen Sheet</div>
+          <h2 class="modal-title" id="modalTitle">—</h2>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="env-bar">
-            <button class="env-btn active" onclick="setEnv('obsidian', this)">Obsidian Studio</button>
-            <button class="env-btn" onclick="setEnv('showroom', this)">Clean Showroom</button>
-            <button class="env-btn" onclick="setEnv('sunset', this)">Golden Hour</button>
-            <button class="env-btn" onclick="setEnv('midnight', this)">Midnight Rim</button>
-          </div>
-          <button onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:1.35rem;cursor:pointer;">✕</button>
-        </div>
+        <button type="button" class="close-btn" id="modalCloseBtn" aria-label="Close modal">×</button>
       </div>
-      <model-viewer id="mv" camera-controls auto-rotate autoplay shadow-intensity="1.2" shadow-softness="0.85" exposure="1.15" tone-mapping="aces" environment-image="neutral"></model-viewer>
-      <div class="m-foot">
-        <span id="mLic" style="font-size:0.78rem;color:var(--muted);"></span>
-        <div style="display:flex;gap:10px;">
-          <button class="btn btn-ghost" id="mCopy">Copy .GLB URL</button>
-          <a class="btn" id="mDl" download>Download .GLB ↓</a>
+
+      <div class="modal-body">
+        <div class="modal-stage" id="modalStage"></div>
+
+        <div class="modal-details">
+          <table class="spec-table" id="modalSpecs"></table>
+          <div class="modal-actions" id="modalActions"></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="toast" id="toast">Copied!</div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const CATALOG_URL = 'https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/catalog.json';
-    const ENVS = {
-      obsidian: { bg: 'radial-gradient(circle at 50% 42%, #2b2f3a 0%, #111319 65%, #07080b 100%)', exp: '1.15' },
-      showroom: { bg: 'radial-gradient(circle at 50% 40%, #e7e9ee 0%, #bfc5d0 70%, #98a0ae 100%)', exp: '1.05' },
-      sunset:   { bg: 'radial-gradient(circle at 50% 35%, #5c3a21 0%, #241612 65%, #0d0909 100%)', exp: '1.3' },
-      midnight: { bg: 'radial-gradient(circle at 50% 40%, #1d2c4f 0%, #0d1324 65%, #060810 100%)', exp: '1.2' },
-    };
-    let models = [], activeCat = 'all';
+    (() => {
+      const CATALOG_RAW_URL = 'https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/catalog.json';
+      const PAGE_SIZE = 48;
 
-    async function boot() {
-      const r = await fetch('./catalog.json').catch(() => fetch(CATALOG_URL));
-      const data = await r.json();
-      models = data.models || [];
-      document.getElementById('statsPill').textContent = `${data.total_models} REALISTIC SKETCHFAB PBR MODELS · ${data.total_size_mb} MB`;
-      const cats = ['all', ...Object.keys(data.categories || {})];
-      document.getElementById('catTabs').innerHTML = cats.map(c => {
-        const cnt = c === 'all' ? data.total_models : data.categories[c];
-        const label = c === 'all' ? 'All Realistic Models' : c.replace('-', ' ').replace(/\b\w/g, ch => ch.toUpperCase());
-        return `<button class="cat ${c==='all'?'active':''}" onclick="setCat('${c}', this)">${label} (${cnt})</button>`;
-      }).join('');
-      render();
-    }
+      const CAT_META = {
+        all: {
+          label: 'All Assets',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`
+        },
+        weapons: {
+          label: 'Weapons',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>`
+        },
+        nature: {
+          label: 'Nature',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12l7-9 7 9H5z"/><path d="M4 17l8-7 8 7H4z"/></svg>`
+        },
+        characters: {
+          label: 'Characters',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>`
+        },
+        'enemies-monsters': {
+          label: 'Monsters',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.5 0 8 3.5 8 8 0 2.5-1 4.5-2.5 6L16 21H8l-1.5-4C5 15.5 4 13.5 4 11c0-4.5 3.5-8 8-8z"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="15" cy="11" r="1.2" fill="currentColor"/><path d="M10 15.5h4"/></svg>`
+        },
+        'small-props': {
+          label: 'Props',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.27 8.96L12 14l8.73-5.04"/><line x1="12" y1="22" x2="12" y2="14"/></svg>`
+        },
+        vehicles: {
+          label: 'Vehicles',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-6h14l2 6v5H3v-5z"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/><path d="M5 13h14"/></svg>`
+        },
+        buildings: {
+          label: 'Buildings',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2"/></svg>`
+        }
+      };
 
-    function setCat(c, btn) {
-      activeCat = c;
-      document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      render();
-    }
+      const FALLBACK_SVG_URI = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250">
+          <rect width="400" height="250" fill="#EAE3D5"/>
+          <path d="M0 125H400M200 0V250" stroke="#CBBFA9" stroke-width="1" stroke-dasharray="5 5"/>
+          <polygon points="200,72 246,99 246,151 200,178 154,151 154,99" fill="#FBF9F4" stroke="#1E1B18" stroke-width="2.5"/>
+          <path d="M200 72V125M154 99L200 125M246 99L200 125" stroke="#C94A29" stroke-width="2"/>
+          <text x="200" y="210" text-anchor="middle" font-family="monospace" font-size="13" fill="#5E564C">SPECIMEN PREVIEW UNAVAILABLE</text>
+        </svg>`
+      );
 
-    function render() {
-      const q = (document.getElementById('q').value || '').toLowerCase().trim();
-      const list = models.filter(m => {
-        if (activeCat !== 'all' && m.category !== activeCat) return false;
-        if (q && !(m.name.toLowerCase().includes(q) || m.category.includes(q) || m.author.toLowerCase().includes(q))) return false;
-        return true;
+      let allModels = [];
+      let filteredModels = [];
+      let activeCategory = 'all';
+      let activeQuick = 'all';
+      let visibleCount = PAGE_SIZE;
+      let toastTimer = null;
+
+      const el = {
+        metaVersion: document.getElementById('metaVersion'),
+        statTotal: document.getElementById('statTotal'),
+        statGlb: document.getElementById('statGlb'),
+        statCcBy: document.getElementById('statCcBy'),
+        searchInput: document.getElementById('searchInput'),
+        searchClear: document.getElementById('searchClear'),
+        sortSelect: document.getElementById('sortSelect'),
+        catRail: document.getElementById('catRail'),
+        resultsCount: document.getElementById('resultsCount'),
+        sourcePill: document.getElementById('sourcePill'),
+        assetGrid: document.getElementById('assetGrid'),
+        loadMoreWrap: document.getElementById('loadMoreWrap'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        copyCatalogBtn: document.getElementById('copyCatalogBtn'),
+        modalBackdrop: document.getElementById('modalBackdrop'),
+        modalKicker: document.getElementById('modalKicker'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalStage: document.getElementById('modalStage'),
+        modalSpecs: document.getElementById('modalSpecs'),
+        modalActions: document.getElementById('modalActions'),
+        modalCloseBtn: document.getElementById('modalCloseBtn'),
+        toast: document.getElementById('toast'),
+      };
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNum(n) {
+        const num = Number(n) || 0;
+        if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+        return String(num);
+      }
+
+      function isGlbDirect(m) {
+        const url = String(m.raw_url || '').toLowerCase();
+        return url.endsWith('.glb') || url.endsWith('.gltf');
+      }
+
+      function getUid(m) {
+        if (m.uid) return String(m.uid);
+        const url = String(m.viewerUrl || m.source_url || m.raw_url || '');
+        const match = url.match(/([a-f0-9]{32})$/i);
+        return match ? match[1] : '';
+      }
+
+      function getViewerUrl(m) {
+        return String(m.viewerUrl || m.source_url || (getUid(m) ? `https://sketchfab.com/3d-models/${getUid(m)}` : m.raw_url || ''));
+      }
+
+      function isCcBy(m) {
+        return String(m.license || '').toLowerCase().includes('cc attribution') &&
+               !String(m.license || '').toLowerCase().includes('noncommercial');
+      }
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
+      }
+
+      async function copyText(text, label = 'Copied to clipboard') {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(label);
+        } catch {
+          showToast('Copy failed — please copy manually');
+        }
+      }
+
+      function renderCategoryRail() {
+        const counts = { all: allModels.length };
+        for (const m of allModels) {
+          const cat = m.category || 'other';
+          counts[cat] = (counts[cat] || 0) + 1;
+        }
+        const orderedKeys = ['all', 'weapons', 'nature', 'characters', 'enemies-monsters', 'small-props', 'vehicles', 'buildings'];
+        for (const k of Object.keys(counts)) {
+          if (!orderedKeys.includes(k)) orderedKeys.push(k);
+        }
+        const html = orderedKeys
+          .filter(k => counts[k] > 0 || k === 'all')
+          .map(k => {
+            const meta = CAT_META[k] || { label: k, icon: CAT_META.all.icon };
+            const active = activeCategory === k ? 'active' : '';
+            return `
+              <button type="button" class="cat-tab ${active}" data-cat="${esc(k)}">
+                ${meta.icon}
+                <span>${esc(meta.label)}</span>
+                <span class="count">${counts[k] || 0}</span>
+              </button>
+            `;
+          })
+          .join('');
+        el.catRail.innerHTML = html;
+      }
+
+      function applyFilters() {
+        const q = el.searchInput.value.trim().toLowerCase();
+        const sort = el.sortSelect.value;
+
+        el.searchClear.classList.toggle('visible', q.length > 0);
+
+        filteredModels = allModels.filter(m => {
+          if (activeCategory !== 'all' && m.category !== activeCategory) return false;
+          if (activeQuick === 'glb' && !isGlbDirect(m)) return false;
+          if (activeQuick === 'animated' && !m.animated) return false;
+          if (activeQuick === 'ccby' && !isCcBy(m)) return false;
+          if (q) {
+            const hay = `${m.name || ''} ${m.author || ''} ${m.category || ''} ${m.id || ''} ${getUid(m)} ${m.license || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (sort === 'faces-desc') {
+          filteredModels.sort((a, b) => (Number(b.faceCount || b.faces) || 0) - (Number(a.faceCount || a.faces) || 0));
+        } else if (sort === 'faces-asc') {
+          filteredModels.sort((a, b) => (Number(a.faceCount || a.faces) || 0) - (Number(b.faceCount || b.faces) || 0));
+        } else if (sort === 'name-asc') {
+          filteredModels.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        }
+
+        visibleCount = PAGE_SIZE;
+        renderGrid();
+      }
+
+      function renderGrid() {
+        const total = filteredModels.length;
+        const slice = filteredModels.slice(0, visibleCount);
+
+        el.resultsCount.textContent = total === 0
+          ? '0 specimens match current filter'
+          : `Showing ${slice.length} of ${total} specimens`;
+
+        if (total === 0) {
+          el.assetGrid.innerHTML = `
+            <div class="state-panel">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="12" y="16" width="56" height="48" rx="6" fill="#EAE3D5"/>
+                <circle cx="36" cy="38" r="11" fill="#FBF9F4"/>
+                <line x1="44" y1="46" x2="54" y2="56" stroke-linecap="round"/>
+                <line x1="32" y1="34" x2="40" y2="42" stroke="#C94A29" stroke-linecap="round"/>
+                <line x1="40" y1="34" x2="32" y2="42" stroke="#C94A29" stroke-linecap="round"/>
+              </svg>
+              <h3>No Specimens Found</h3>
+              <p>Try a broader keyword or clear your active category / quick filters to view the full archive.</p>
+              <button type="button" class="btn btn-accent" id="resetFiltersBtn">Reset All Filters</button>
+            </div>
+          `;
+          el.loadMoreWrap.style.display = 'none';
+          return;
+        }
+
+        el.assetGrid.innerHTML = slice.map((m, idx) => {
+          const directGlb = isGlbDirect(m);
+          const faces = Number(m.faceCount || m.faces) || 0;
+          const catLabel = (CAT_META[m.category]?.label || m.category || 'Asset');
+          const primaryUrl = directGlb ? m.raw_url : getViewerUrl(m);
+          const specId = m.id || `sf-${getUid(m).slice(0, 8) || idx}`;
+
+          return `
+            <article class="card" data-idx="${idx}">
+              <div class="card-top-meta">
+                <span class="spec-id">#${esc(specId)}</span>
+                <span class="spec-cat">${esc(catLabel)}</span>
+              </div>
+
+              <div class="thumb-frame" data-open-idx="${idx}" title="Inspect specimen">
+                <img
+                  src="${esc(m.thumbnail || FALLBACK_SVG_URI)}"
+                  alt="${esc(m.name || '3D asset')}"
+                  loading="lazy"
+                  decoding="async"
+                  data-fallback="1"
+                />
+                <div class="thumb-overlay-stamps">
+                  <span class="stamp ${directGlb ? 'glb' : 'sf'}">${directGlb ? 'GLB' : 'Sketchfab'}</span>
+                  <span style="display:flex;gap:4px;">
+                    ${m.animated ? '<span class="stamp anim">Anim</span>' : ''}
+                    ${m.pbr !== false ? '<span class="stamp pbr">PBR</span>' : ''}
+                  </span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <h3 class="card-title" title="${esc(m.name)}">${esc(m.name || 'Untitled Asset')}</h3>
+                <div class="card-author">by ${esc(m.author || 'Unknown')}</div>
+
+                <div class="spec-strip">
+                  <span>${faces ? formatNum(faces) + ' faces' : 'Mesh spec N/A'}</span>
+                  <span class="lic-tag" title="${esc(m.license || 'CC Attribution')}">${esc(m.license || 'CC Attribution')}</span>
+                </div>
+
+                <div class="card-actions">
+                  <button type="button" class="abtn" data-copy-url="${esc(primaryUrl)}" data-copy-label="${directGlb ? 'GLB URL copied' : 'Sketchfab URL copied'}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    ${directGlb ? 'Copy GLB' : 'Copy Link'}
+                  </button>
+                  <button type="button" class="abtn primary" data-open-idx="${idx}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    Inspect
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach safe image error fallbacks
+        el.assetGrid.querySelectorAll('img[data-fallback]').forEach(img => {
+          img.addEventListener('error', () => {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = FALLBACK_SVG_URI;
+          }, { once: true });
+        });
+
+        const remaining = total - slice.length;
+        if (remaining > 0) {
+          el.loadMoreWrap.style.display = 'flex';
+          el.loadMoreBtn.textContent = `Load More Specimens (${remaining} remaining)`;
+        } else {
+          el.loadMoreWrap.style.display = 'none';
+        }
+      }
+
+      function openModal(m) {
+        if (!m) return;
+        const directGlb = isGlbDirect(m);
+        const uid = getUid(m);
+        const viewerUrl = getViewerUrl(m);
+        const faces = Number(m.faceCount || m.faces) || 0;
+        const verts = Number(m.vertexCount) || 0;
+        const catLabel = CAT_META[m.category]?.label || m.category || 'Asset';
+
+        el.modalKicker.textContent = `${catLabel} · Specimen #${m.id || uid.slice(0, 8)}`;
+        el.modalTitle.textContent = m.name || 'Untitled Asset';
+
+        if (directGlb) {
+          el.modalStage.innerHTML = `
+            <model-viewer
+              src="${esc(m.raw_url)}"
+              poster="${esc(m.thumbnail || FALLBACK_SVG_URI)}"
+              camera-controls
+              auto-rotate
+              shadow-intensity="0.8"
+              style="background:#EAE3D5;"
+            ></model-viewer>
+          `;
+        } else {
+          el.modalStage.innerHTML = `
+            <img id="modalThumbImg" src="${esc(m.thumbnail || FALLBACK_SVG_URI)}" alt="${esc(m.name)}" />
+            ${uid ? `<button type="button" class="btn btn-sm btn-accent embed-trigger" id="loadSfEmbedBtn">Load Interactive Preview</button>` : ''}
+          `;
+          const mImg = document.getElementById('modalThumbImg');
+          if (mImg) {
+            mImg.addEventListener('error', () => { mImg.src = FALLBACK_SVG_URI; }, { once: true });
+          }
+          const embedBtn = document.getElementById('loadSfEmbedBtn');
+          if (embedBtn && uid) {
+            embedBtn.addEventListener('click', () => {
+              el.modalStage.innerHTML = `
+                <iframe
+                  title="${esc(m.name)}"
+                  src="https://sketchfab.com/models/${encodeURIComponent(uid)}/embed?autostart=1&ui_infos=0&ui_watermark=0"
+                  allow="autoplay; fullscreen; xr-spatial-tracking"
+                  allowfullscreen
+                ></iframe>
+              `;
+            });
+          }
+        }
+
+        el.modalSpecs.innerHTML = `
+          <tr><th>Author</th><td>${esc(m.author || 'Unknown')}</td></tr>
+          <tr><th>Category</th><td>${esc(catLabel)}</td></tr>
+          <tr><th>License</th><td>${esc(m.license || 'CC Attribution')}</td></tr>
+          <tr><th>Faces</th><td>${faces ? faces.toLocaleString() : 'N/A'}</td></tr>
+          <tr><th>Vertices</th><td>${verts ? verts.toLocaleString() : 'N/A'}</td></tr>
+          <tr><th>PBR / Format</th><td>${m.pbr !== false ? 'Yes (PBR)' : 'Standard'} · ${directGlb ? 'Direct .GLB' : 'Sketchfab Downloadable'}</td></tr>
+          <tr><th>Animated</th><td>${m.animated ? 'Yes (Animated)' : 'Static / Unspecified'}</td></tr>
+          <tr><th>UID</th><td>${esc(uid || m.id || 'N/A')}</td></tr>
+        `;
+
+        if (directGlb) {
+          el.modalActions.innerHTML = `
+            <a class="btn btn-sage" href="${esc(m.raw_url)}" download>Download .GLB File</a>
+            <button type="button" class="btn" id="modalCopyBtn">Copy Direct .GLB URL</button>
+            <a class="btn" href="${esc(viewerUrl)}" target="_blank" rel="noopener">View Source Page ↗</a>
+          `;
+          document.getElementById('modalCopyBtn').addEventListener('click', () => copyText(m.raw_url, 'GLB URL copied'));
+        } else {
+          el.modalActions.innerHTML = `
+            <a class="btn btn-accent" href="${esc(viewerUrl)}" target="_blank" rel="noopener">Open &amp; Download on Sketchfab ↗</a>
+            <button type="button" class="btn" id="modalCopyBtn">Copy Sketchfab URL</button>
+          `;
+          document.getElementById('modalCopyBtn').addEventListener('click', () => copyText(viewerUrl, 'Sketchfab URL copied'));
+        }
+
+        el.modalBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        el.modalBackdrop.classList.remove('open');
+        el.modalStage.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      async function loadCatalog() {
+        let data = null;
+        let usedSource = 'live';
+
+        // Always fetch GitHub Raw first so Vercel cache lag never hides new models
+        try {
+          const r = await fetch(`${CATALOG_RAW_URL}?t=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          data = await r.json();
+        } catch {
+          usedSource = 'local';
+          const r = await fetch(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) throw new Error(`Fallback HTTP ${r.status}`);
+          data = await r.json();
+        }
+
+        allModels = Array.isArray(data) ? data : (data.models || data.assets || []);
+        const version = (!Array.isArray(data) && data.version) ? `v${data.version}` : 'v3.x';
+        el.metaVersion.textContent = version;
+
+        const glbCount = allModels.filter(isGlbDirect).length;
+        const ccCount = allModels.filter(isCcBy).length;
+        el.statTotal.textContent = allModels.length.toLocaleString();
+        el.statGlb.textContent = glbCount.toLocaleString();
+        el.statCcBy.textContent = ccCount.toLocaleString();
+
+        if (usedSource === 'live') {
+          el.sourcePill.classList.remove('fallback');
+          el.sourcePill.innerHTML = `<span class="pulse-dot"></span><span>Live GitHub Sync · ${esc(version)}</span>`;
+        } else {
+          el.sourcePill.classList.add('fallback');
+          el.sourcePill.innerHTML = `<span class="pulse-dot"></span><span>Local Snapshot · ${esc(version)}</span>`;
+        }
+
+        renderCategoryRail();
+        applyFilters();
+      }
+
+      // Events
+      el.copyCatalogBtn.addEventListener('click', () => copyText(CATALOG_RAW_URL, 'Catalog JSON URL copied'));
+      el.searchInput.addEventListener('input', applyFilters);
+      el.searchClear.addEventListener('click', () => {
+        el.searchInput.value = '';
+        applyFilters();
+        el.searchInput.focus();
       });
-      document.getElementById('grid').innerHTML = list.map(m => `
-        <article class="card">
-          <div class="thumb" onclick="open3D('${m.id}')">
-            <img src="${m.thumbnail}" alt="${m.name}" loading="lazy" />
-            <div class="badges">
-              <span class="b-pbr">${m.animated ? "ANIMATED · " : ""}PBR · ${(m.faces/1000).toFixed(1)}K</span>
-              <span class="b-sz">${m.size_mb} MB</span>
-            </div>
-            <span class="inspect-pill">3D Studio View ↻</span>
+      el.sortSelect.addEventListener('change', applyFilters);
+
+      document.querySelectorAll('.chip-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chip-toggle').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeQuick = btn.dataset.quick;
+          applyFilters();
+        });
+      });
+
+      el.catRail.addEventListener('click', e => {
+        const tab = e.target.closest('.cat-tab');
+        if (!tab) return;
+        activeCategory = tab.dataset.cat;
+        renderCategoryRail();
+        applyFilters();
+      });
+
+      el.assetGrid.addEventListener('click', e => {
+        const resetBtn = e.target.closest('#resetFiltersBtn');
+        if (resetBtn) {
+          el.searchInput.value = '';
+          activeCategory = 'all';
+          activeQuick = 'all';
+          document.querySelectorAll('.chip-toggle').forEach(b => b.classList.toggle('active', b.dataset.quick === 'all'));
+          renderCategoryRail();
+          applyFilters();
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy-url]');
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copyUrl, copyBtn.dataset.copyLabel || 'Copied');
+          return;
+        }
+        const openTrigger = e.target.closest('[data-open-idx]');
+        if (openTrigger) {
+          const idx = Number(openTrigger.dataset.openIdx);
+          openModal(filteredModels[idx]);
+        }
+      });
+
+      el.loadMoreBtn.addEventListener('click', () => {
+        visibleCount += PAGE_SIZE;
+        renderGrid();
+      });
+
+      el.modalCloseBtn.addEventListener('click', closeModal);
+      el.modalBackdrop.addEventListener('click', e => {
+        if (e.target === el.modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && el.modalBackdrop.classList.contains('open')) closeModal();
+      });
+
+      loadCatalog().catch(err => {
+        el.resultsCount.textContent = 'Failed to load catalog';
+        el.sourcePill.classList.add('fallback');
+        el.sourcePill.innerHTML = `<span class="pulse-dot"></span><span>Connection error</span>`;
+        el.assetGrid.innerHTML = `
+          <div class="state-panel">
+            <h3>Could Not Reach Catalog</h3>
+            <p>${esc(err.message || 'Check your connection and try reloading.')}</p>
+            <button type="button" class="btn btn-accent" onclick="location.reload()">Retry</button>
           </div>
-          <div class="body">
-            <div>
-              <h3>${m.name}</h3>
-              <div class="meta"><span>by ${m.author}</span><span>${m.category}</span></div>
-            </div>
-            <div class="actions">
-              <button class="abtn" onclick="copyText('${m.raw_url}')">Copy GLB URL</button>
-              <a class="abtn dl" href="${m.raw_url}" download>Download .GLB</a>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function setEnv(key, btn) {
-      document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const mv = document.getElementById('mv');
-      mv.style.background = ENVS[key].bg;
-      mv.setAttribute('exposure', ENVS[key].exp);
-    }
-
-    function open3D(id) {
-      const m = models.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById('mTitle').textContent = m.name;
-      document.getElementById('mSub').textContent = `${m.category} · ${(m.faces/1000).toFixed(1)}K faces · ${m.size_mb} MB PBR GLB`;
-      document.getElementById('mLic').textContent = `Creator: ${m.author} · ${m.license}`;
-      document.getElementById('mv').setAttribute('src', m.raw_url);
-      document.getElementById('mDl').setAttribute('href', m.raw_url);
-      document.getElementById('mCopy').onclick = () => copyText(m.raw_url);
-      document.getElementById('modal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modal').classList.remove('open');
-      document.getElementById('mv').removeAttribute('src');
-    }
-
-    function copyText(txt) {
-      navigator.clipboard.writeText(txt).catch(() => {});
-      const t = document.getElementById('toast');
-      t.textContent = 'Copied direct URL!';
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1600);
-    }
-    boot();
+        `;
+      });
+    })();
   </script>
 </body>
 </html>

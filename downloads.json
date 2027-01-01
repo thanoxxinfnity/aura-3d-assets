@@ -1,0 +1,127 @@
+{
+ "name": "Aura 3D Asset Vault - downloadable bundles",
+ "updated_at": "2027-01-01T03:20:48Z",
+ "note": "ZIP bundles on GitHub Releases. Models are CC-BY (credit authors per catalog); audio is Kenney CC0. Upload is ongoing; use the live MCP tool list_downloads for the newest list.",
+ "progress": {
+  "anime": {
+   "catalog_total": 3000,
+   "next_idx": 560,
+   "models_in_hark_parts": 459,
+   "skipped": 23
+  },
+  "realistic": {
+   "catalog_total": 3000,
+   "next_idx": 12,
+   "models_in_hark_parts": 0,
+   "skipped": 12
+  }
+ },
+ "total_files": 13,
+ "total_gb": 7.0,
+ "files": [
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-001.zip",
+   "size_mb": 222.8,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-001.zip",
+   "uploaded_at": "2026-12-31T13:51:42Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-002.zip",
+   "size_mb": 236.3,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-002.zip",
+   "uploaded_at": "2026-12-31T14:08:21Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-003.zip",
+   "size_mb": 250.3,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-003.zip",
+   "uploaded_at": "2026-12-31T14:17:39Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-004.zip",
+   "size_mb": 9.4,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-004.zip",
+   "uploaded_at": "2026-12-31T14:17:43Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-005.zip",
+   "size_mb": 220.5,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-005.zip",
+   "uploaded_at": "2026-12-31T14:21:14Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-006.zip",
+   "size_mb": 317.6,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-006.zip",
+   "uploaded_at": "2026-12-31T14:25:41Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-007.zip",
+   "size_mb": 305.0,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-007.zip",
+   "uploaded_at": "2026-12-31T14:29:24Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-batch-008.zip",
+   "size_mb": 301.4,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-batch-008.zip",
+   "uploaded_at": "2026-12-31T14:33:24Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-hark-part-001.zip",
+   "size_mb": 1904.9,
+   "models": 95,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-hark-part-001.zip",
+   "uploaded_at": "2026-12-31T15:11:22Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-hark-part-002.zip",
+   "size_mb": 770.0,
+   "models": 99,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-hark-part-002.zip",
+   "uploaded_at": "2026-12-31T17:42:18Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-hark-part-003.zip",
+   "size_mb": 1933.5,
+   "models": 229,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-hark-part-003.zip",
+   "uploaded_at": "2027-01-01T00:05:23Z"
+  },
+  {
+   "release": "bulk-anime-v1",
+   "file": "aura-anime-hark-part-004.zip",
+   "size_mb": 682.2,
+   "models": 36,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-anime-v1/aura-anime-hark-part-004.zip",
+   "uploaded_at": "2027-01-01T02:27:44Z"
+  },
+  {
+   "release": "bulk-audio-cc0-v1",
+   "file": "aura-cc0-audio-kenney-part-001.zip",
+   "size_mb": 14.4,
+   "models": null,
+   "download_url": "https://github.com/thanoxxinfnity/aura-3d-assets/releases/download/bulk-audio-cc0-v1/aura-cc0-audio-kenney-part-001.zip",
+   "uploaded_at": "2026-12-31T14:51:45Z"
+  }
+ ]
+}

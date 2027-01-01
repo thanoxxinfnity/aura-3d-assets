@@ -1,24 +1,24 @@
 {
-  "name": "Aura 3D Asset Vault API & MCP Access",
-  "version": "5.1.0",
+  "name": "Aura 3D Asset Vault API & Live MCP Server",
+  "version": "5.3.0",
   "live_site": "https://aura-3d-vault.vercel.app",
+  "ai_agent_mcp_url": "https://aura-3d-vault.vercel.app/api/mcp",
+  "protocol": "JSON-RPC 2.0 (MCP 2024-11-05)",
   "github_repo": "https://github.com/thanoxxinfnity/aura-3d-assets",
-  "raw_base_url": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main",
   "endpoints": {
     "realistic_3d_models": "https://aura-3d-vault.vercel.app/catalog.json",
     "anime_3d_models": "https://aura-3d-vault.vercel.app/anime-catalog.json",
     "game_prompts": "https://aura-3d-vault.vercel.app/prompts.json",
     "agent_skills": "https://aura-3d-vault.vercel.app/skills.json",
-    "toolkit_and_fixes": "https://aura-3d-vault.vercel.app/toolkit.json"
+    "toolkit_and_fixes": "https://aura-3d-vault.vercel.app/toolkit.json",
+    "downloadable_bundles": "https://aura-3d-vault.vercel.app/downloads.json"
   },
-  "mcp_server": {
-    "file": "https://raw.githubusercontent.com/thanoxxinfnity/aura-3d-assets/main/aura_mcp_server.py",
-    "tools": [
-      "search_models",
-      "search_prompts",
-      "get_skill",
-      "get_toolkit_or_fix",
-      "vault_stats"
-    ]
-  }
+  "tools": [
+    "list_downloads",
+    "vault_stats",
+    "search_models",
+    "search_prompts",
+    "get_skill",
+    "get_toolkit_or_fix"
+  ]
 }
